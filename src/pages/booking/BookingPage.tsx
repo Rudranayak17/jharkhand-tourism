@@ -1654,50 +1654,8 @@ const handleProceed = async () => {
           </div>
         </div>
       )}
-      <div className="sticky top-[4.5rem] z-40 border-b border-orange-100 bg-white/95 px-4 py-3 shadow-md backdrop-blur lg:top-[7.25rem]">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3">
-          <div className="min-w-0">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-orange-600">
-              {step === "select-seats" ? "Step 1" : "Step 2"}
-            </p>
-            <p className="truncate text-sm font-bold text-slate-900">
-              {step === "select-seats"
-                ? "Choose seats, then continue"
-                : "Confirm details and pay"}
-            </p>
-            <label className="mt-1 flex cursor-pointer items-center gap-2 text-xs text-slate-600">
-              <input
-                type="checkbox"
-                checked={acceptedTerms}
-                onChange={(e) => setAcceptedTerms(e.target.checked)}
-                className="h-3.5 w-3.5 rounded border-slate-300 text-orange-500 focus:ring-orange-400"
-              />
-              I agree to Terms &amp; Conditions
-            </label>
-          </div>
-          <Button
-            onClick={() => handleProceed()}
-            disabled={
-              !acceptedTerms ||
-              !selectedDate ||
-              isSubmitting ||
-              (isSeatLayoutTrip &&
-                step === "select-seats" &&
-                selectedSeats.length < minSeatsPerBooking)
-            }
-            className="rounded-xl bg-gradient-to-r from-orange-500 to-orange-600 px-6 py-5 text-sm font-bold text-white shadow-md hover:from-orange-600 hover:to-orange-700 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:from-slate-300 disabled:to-slate-300 disabled:text-slate-500"
-          >
-            {isSubmitting && (
-              <FaSpinner className="mr-2 inline animate-spin" />
-            )}
-            {isSeatLayoutTrip && step === "select-seats"
-              ? "Proceed to Passenger Details"
-              : "Proceed to Payment"}
-          </Button>
-        </div>
-      </div>
       <div
-        className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 ${
+        className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 ${
           isSubmitting ? "pointer-events-none opacity-50" : ""
         }`}
       >
