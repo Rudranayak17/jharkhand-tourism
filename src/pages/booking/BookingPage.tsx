@@ -2751,6 +2751,36 @@ const BookingSummary = ({
           : "Proceed to Payment"}
       </Button>
 
+      <div className="rounded-2xl border border-orange-100 bg-white p-4 shadow-sm">
+        <label className="flex cursor-pointer items-start gap-2.5">
+          <input
+            type="checkbox"
+            checked={acceptedTerms}
+            onChange={(e) => setAcceptedTerms(e.target.checked)}
+            disabled={disabled || loading}
+            className="mt-1 h-4 w-4 rounded border-slate-300 text-orange-500 focus:ring-orange-400"
+          />
+          <span className="text-sm text-slate-700">
+            I have read and agreed to all the{" "}
+            <button
+              type="button"
+              className="font-semibold text-orange-600 underline"
+              onClick={() => setShowTermsModal(true)}
+            >
+              Terms &amp; Conditions
+            </button>{" "}
+            of Jharkhand Tourism.
+          </span>
+        </label>
+        <button
+          type="button"
+          onClick={() => setShowCancellationModal(true)}
+          className="mt-3 block w-full rounded-xl border border-orange-200 bg-orange-50 py-2 text-center text-sm font-semibold text-orange-700 hover:bg-orange-100"
+        >
+          Cancellation Policy
+        </button>
+      </div>
+
       {/* Tour Summary */}
       <div className={cardClass}>
         <h3 className="mb-3 text-lg font-bold text-slate-900">Tour Summary</h3>
@@ -3051,40 +3081,6 @@ const BookingSummary = ({
         </div>
       </div>
 
-      {/* Terms */}
-      <div className={cardClass}>
-        <h3 className="mb-3 text-lg font-bold text-slate-900">
-          Terms & Conditions
-        </h3>
-        <label className="flex cursor-pointer items-start gap-2.5">
-          <input
-            type="checkbox"
-            checked={acceptedTerms}
-            onChange={(e) => setAcceptedTerms(e.target.checked)}
-            disabled={disabled || loading}
-            className="mt-1 h-4 w-4 rounded border-slate-300 text-orange-500 focus:ring-orange-400"
-          />
-          <span className="text-sm text-slate-700">
-            I have read and agreed to all the{" "}
-            <button
-              type="button"
-              className="font-semibold text-orange-600 underline"
-              onClick={() => setShowTermsModal(true)}
-            >
-              Terms & Conditions
-            </button>{" "}
-            of Jharkhand Tourism.
-          </span>
-        </label>
-        <button
-          type="button"
-          onClick={() => setShowCancellationModal(true)}
-          className="mt-3 block w-full rounded-xl border border-orange-200 bg-orange-50 py-2 text-center text-sm font-semibold text-orange-700 hover:bg-orange-100"
-        >
-          Cancellation Policy
-        </button>
-      </div>
-
       {/* Need help */}
       <div className="rounded-2xl border border-orange-200 bg-gradient-to-br from-orange-500 to-amber-500 p-5 text-white shadow-sm">
         <h3 className="text-lg font-bold">Need Help?</h3>
@@ -3127,6 +3123,18 @@ const BookingSummary = ({
           ? "Proceed to Passenger Details"
           : "Proceed to Payment"}
       </Button>
+
+      <p className="text-center text-xs text-slate-500">
+        By paying you agree to our{" "}
+        <button
+          type="button"
+          className="font-semibold text-orange-600 underline"
+          onClick={() => setShowTermsModal(true)}
+        >
+          Terms &amp; Conditions
+        </button>
+        .
+      </p>
 
       <TermsModal
         open={showTermsModal}
