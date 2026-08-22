@@ -5,7 +5,9 @@ import authReducer from "./reducer/auth";
 export const RAZORPAY_API_KEY = import.meta.env.VITE_RAZORPAY_API_KEY;
 // Use same host as API so local uploads resolve against local backend
 export const IMAGE_URL = (
-  import.meta.env.VITE_API_SERVER || "http://localhost:4000"
+  import.meta.env.DEV
+    ? ""
+    : String(import.meta.env.VITE_API_SERVER || "http://localhost:4000")
 ).replace(/\/$/, "");
 
 /** Local `/uploads/...` or full Cloudinary https URL */

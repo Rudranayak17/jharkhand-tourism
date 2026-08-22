@@ -6,8 +6,12 @@ import {
   fetchBaseQuery,
 } from "@reduxjs/toolkit/query/react";
 
-const SERVER_URL = import.meta.env.VITE_API_SERVER;
-console.log(SERVER_URL); // Make sure this prints the correct URL
+// Locally, talk to the Vite proxy (same origin → no CORS / LAN-IP issues).
+// In production, use the real API host from VITE_API_SERVER.
+const SERVER_URL = import.meta.env.DEV
+  ? ""
+  : String(import.meta.env.VITE_API_SERVER || "").replace(/\/$/, "");
+console.log("API server:", SERVER_URL || "(vite proxy → localhost:4000)");
 
 // Function to get token from localStorage
 export const getToken = (): string | null => {

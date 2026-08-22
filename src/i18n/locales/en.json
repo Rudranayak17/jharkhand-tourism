@@ -174,7 +174,26 @@
     "categoryHiddenEco": "Hidden / Eco",
     "categoryHeritage": "Cultural / Heritage",
     "categoryCultural": "Cultural",
-    "categoryRural": "Rural / Cultural"
+    "categoryRural": "Rural / Cultural",
+    "filters": "Filters",
+    "clearAll": "Clear all",
+    "destination": "Destination",
+    "allDestinations": "All destinations",
+    "priceInr": "Price (₹)",
+    "aiFilterHint": "Type naturally — AI maps it to category, place and price.",
+    "aiFilterPlaceholder": "e.g. waterfall under ₹3000",
+    "showingCount": "Showing {{shown}} of {{total}} trips"
+  },
+  "ai": {
+    "title": "Jharkhand Tourism",
+    "subtitle": "Trip finder & website help",
+    "welcome": "Hi — I’m Jharkhand Tourism. Ask me to find a trip, explain booking, or jump to any page.",
+    "placeholder": "Ask for a trip, or how to book…",
+    "thinking": "Finding an answer…",
+    "recommendTitle": "Tell us the vibe. We’ll pick Jharkhand trips.",
+    "recommendSubtitle": "Choose a mood, place and budget — Jharkhand Tourism ranks live packages for you.",
+    "similarTitle": "Similar trips you may like",
+    "askAboutTrip": "Ask Jharkhand Tourism"
   },
   "amenities": {
     "Free WiFi": "Free WiFi",

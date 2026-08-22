@@ -26,6 +26,8 @@ import {
 import ProtectedRoute from "./protectedRoute/protectedRouter";
 import RedirectRoute from "./protectedRoute/RedirectRoute";
 import Layout from "./layout/Layout";
+import AiChatWidget from "./components/ai/AiChatWidget";
+import SiteTranslator from "./components/SiteTranslator";
 import BookingDetail from "./pages/admin/BookingDetail";
 import ReviewCreatePage from "./pages/review/CreateReview";
 const About = React.lazy(() => import("./pages/about/About"));
@@ -158,6 +160,8 @@ export const AppContent = () => {
       </React.Suspense>
       {/* Hide public footer on admin — keeps panel flush under the header */}
       {!isAdminRoute && <Footer />}
+      {!isAdminRoute && <AiChatWidget />}
+      {!isAdminRoute && <SiteTranslator />}
     </div>
   );
 };

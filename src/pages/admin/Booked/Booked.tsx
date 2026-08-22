@@ -73,7 +73,7 @@ const generateSalesPDF = () => {
   doc.addImage(logo, "PNG", 10, 8, 40, 18);
 
   doc.setFontSize(18);
-  doc.text("Sunshine Holiday Packages", pageWidth / 2, 18, {
+  doc.text("Jharkhand Tourism", pageWidth / 2, 18, {
     align: "center",
   });
 

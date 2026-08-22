@@ -6,6 +6,7 @@ import WhyChooseUs from "../components/WhyChooseUs";
 import GlobalTraveler from "../components/InternationalPresence";
 import HomeCTA from "../components/HomeCTA";
 import ScrollReveal from "../components/ScrollReveal";
+import TripRecommendations from "../components/ai/TripRecommendations";
 
 const Home = () => {
   return (
@@ -17,6 +18,7 @@ const Home = () => {
       <ScrollReveal>
         <FeaturedTrips />
       </ScrollReveal>
+      <TripRecommendations />
       <ScrollReveal>
         <SpecialSections />
       </ScrollReveal>

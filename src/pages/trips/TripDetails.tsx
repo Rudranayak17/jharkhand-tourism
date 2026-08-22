@@ -37,6 +37,8 @@ import ReviewCarousel from "@/components/ReviewCarousel";
 import { useTranslation } from "react-i18next";
 import TranslatedText from "@/components/TranslatedText";
 import { useAutoTranslate } from "@/hooks/useAutoTranslate";
+import TripRecommendations from "@/components/ai/TripRecommendations";
+import { openTourismAi } from "@/components/ai/openAi";
 
 interface StartDate {
   date: string;
@@ -882,6 +884,29 @@ const TripDetails = () => {
                 </div>
               </Card>
 
+              <Card>
+                <h2 className="mb-1 flex items-center gap-2 text-lg font-bold text-slate-900">
+                  <MessageCircle className="h-5 w-5 text-orange-500" />
+                  Ask Jharkhand Tourism
+                </h2>
+                <p className="text-sm text-slate-600">
+                  Dates, pickup, what’s included — the assistant knows this trip.
+                </p>
+                <Button
+                  type="button"
+                  variant="outline"
+                  className="mt-3 w-full border-orange-200 text-orange-700 hover:bg-orange-50"
+                  onClick={() =>
+                    openTourismAi(
+                      `Tell me about ${trip.title} and how to book it.`,
+                      false
+                    )
+                  }
+                >
+                  Chat about this trip
+                </Button>
+              </Card>
+
               {/* Helpline */}
               <Card className="border-orange-200 bg-gradient-to-br from-orange-500 to-amber-500 text-white">
                 <h2 className="flex items-center gap-2 text-lg font-bold">
@@ -914,6 +939,12 @@ const TripDetails = () => {
             </div>
           </div>
         </div>
+
+        <TripRecommendations
+          mode="similar"
+          tripId={trip._id}
+          tripTitle={trip.title}
+        />
       </div>
     </div>
   );

@@ -15,6 +15,7 @@ import {
   LayoutGrid,
 } from "lucide-react";
 import JharkhandLogo from "@/components/brand/JharkhandLogo";
+import LanguageSwitcher from "@/components/LanguageSwitcher";
 import { logout, selectCurrentUser } from "@/store/reducer/auth";
 import { useDispatch, useSelector } from "react-redux";
 import * as Dialog from "@radix-ui/react-dialog";
@@ -153,6 +154,20 @@ export const Navbar: React.FC = () => {
         ref={navRef}
         className="sticky top-0 z-50 w-full border-b border-forest/10 bg-cream/95 shadow-sm backdrop-blur-md"
       >
+        {/* ========== LANGUAGE BAR (all India languages) ========== */}
+        <div
+          className="bg-forest text-cream"
+          data-no-translate
+          translate="no"
+        >
+          <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-1.5 sm:px-6 lg:px-8">
+            <p className="min-w-0 truncate text-[11px] font-medium tracking-wide text-cream/80 sm:text-xs">
+              भारत की भाषाएँ · Languages of India · Auto-translate
+            </p>
+            <LanguageSwitcher variant="bar" />
+          </div>
+        </div>
+
         {/* ========== TOP BAR ========== */}
         <div className="border-b border-forest/10 bg-cream">
           <div className="mx-auto flex  flex-wrap items-center gap-3 px-4 py-2.5 sm:px-6 lg:px-8">
@@ -627,6 +642,9 @@ export const Navbar: React.FC = () => {
               >
                 <X className="h-5 w-5" />
               </button>
+            </div>
+            <div className="mb-5">
+              <LanguageSwitcher variant="drawer" />
             </div>
 
             <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.22em] text-terracotta">

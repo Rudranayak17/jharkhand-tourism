@@ -122,7 +122,7 @@ const BookingDetail = () => {
 
         // Add company details
         doc.setFontSize(16);
-        doc.text("Sunshine Holiday Packages", pageWidth / 2, 20, {
+        doc.text("Jharkhand Tourism", pageWidth / 2, 20, {
           align: "center",
         });
         doc.setFontSize(10);
@@ -246,7 +246,7 @@ const BookingDetail = () => {
         const footerY = doc.internal.pageSize.getHeight() - 10;
         doc.setFontSize(8);
         doc.text(
-          "Thank you for choosing Sunshine Holiday Packages!",
+          "Thank you for choosing Jharkhand Tourism!",
           pageWidth / 2,
           footerY,
           { align: "center" }
@@ -273,7 +273,7 @@ const BookingDetail = () => {
           >
             <img
               src={logo}
-              alt="Sunshine Holiday Packages"
+              alt="Jharkhand Tourism"
               className="absolute"
               style={{
                 width: "140px",
@@ -284,7 +284,7 @@ const BookingDetail = () => {
             />
           </div>
           <h3 className="text-2xl font-semibold mt-4">
-            Sunshine Holiday Packages
+            Jharkhand Tourism
           </h3>
           <p className="text-gray-600 mt-2">
             For inquiries: sunshineholidaypackages@gmail.com

@@ -22,7 +22,7 @@ function SidebarHeader({ onClose }: { onClose?: () => void }) {
     <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3">
       <div>
         <p className="text-[11px] font-semibold uppercase tracking-wider text-orange-600">
-          Sunshine
+          Jharkhand Tourism
         </p>
         <h2 className="text-base font-bold text-slate-900">Admin Panel</h2>
       </div>

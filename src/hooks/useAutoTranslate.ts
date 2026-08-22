@@ -6,11 +6,8 @@ import {
   resolveAppLang,
   type AppLang,
 } from "@/utils/autoTranslate";
+import { textMatchesLang } from "@/i18n/indiaLanguages";
 
-/**
- * Auto-translate text when UI language is Marathi/English.
- * Assumes admin content is mostly English; Marathi content is detected via Devanagari.
- */
 export function useAutoTranslate(
   text: string | undefined | null,
   options?: { html?: boolean }
@@ -26,15 +23,13 @@ export function useAutoTranslate(
   useEffect(() => {
     let cancelled = false;
 
-    if (!source.trim()) {
-      setOut("");
+    if (!source.trim() || target === "en") {
+      setOut(source);
       setLoading(false);
       return;
     }
 
-    // Fast path: already in target script
-    const hasMr = /[\u0900-\u097F]/.test(source);
-    if ((target === "mr" && hasMr) || (target === "en" && !hasMr)) {
+    if (!html && textMatchesLang(source, target)) {
       setOut(source);
       setLoading(false);
       return;
@@ -42,7 +37,6 @@ export function useAutoTranslate(
 
     setLoading(true);
     const run = html ? autoTranslateHtml : autoTranslate;
-
     run(source, target)
       .then((r) => {
         if (!cancelled) setOut(r);
@@ -62,7 +56,6 @@ export function useAutoTranslate(
   return { text: out, loading };
 }
 
-/** Translate a list of strings (e.g. amenities) in parallel */
 export function useAutoTranslateList(
   items: string[] | undefined | null
 ): { items: string[]; loading: boolean } {
@@ -74,8 +67,8 @@ export function useAutoTranslateList(
 
   useEffect(() => {
     let cancelled = false;
-    if (input.length === 0) {
-      setOut([]);
+    if (input.length === 0 || target === "en") {
+      setOut(input);
       setLoading(false);
       return;
     }

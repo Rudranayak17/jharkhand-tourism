@@ -222,7 +222,7 @@ const BookingDetails = () => {
     }
 
     doc.setFontSize(16);
-    doc.text("Sunshine Holiday Packages", pageWidth / 2, 16, {
+    doc.text("Jharkhand Tourism", pageWidth / 2, 16, {
       align: "center",
     });
 
