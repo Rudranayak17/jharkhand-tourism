@@ -33,7 +33,7 @@ import {
 } from "lucide-react";
 import { useSelector } from "react-redux";
 import { selectCurrentUser } from "@/store/reducer/auth";
-import { IMAGE_URL } from "@/store/store";
+import { mediaUrl } from "@/store/store";
 import {
   Dialog,
   DialogContent,
@@ -222,7 +222,7 @@ export function UserTable({
           <TableBody>
             {paginatedUsers.map((user, index) => {
               const profileUrl = user.profile
-                ? IMAGE_URL + user.profile
+                ? mediaUrl(user.profile)
                 : undefined;
               const isSelf = user._id === authUser?._id;
               const makingAdmin = user.role !== "admin";
@@ -334,7 +334,7 @@ export function UserTable({
       <div className="space-y-3 md:hidden">
         {paginatedUsers.map((user) => {
           const profileUrl = user.profile
-            ? IMAGE_URL + user.profile
+            ? mediaUrl(user.profile)
             : undefined;
           const isSelf = user._id === authUser?._id;
           const makingAdmin = user.role !== "admin";
@@ -482,7 +482,7 @@ export function UserTable({
                   <Avatar className="h-16 w-16 border-2 border-white/40 shadow-lg">
                     {selectedUser.profile && (
                       <AvatarImage
-                        src={IMAGE_URL + selectedUser.profile}
+                        src={mediaUrl(selectedUser.profile)}
                       />
                     )}
                     <AvatarFallback className="bg-white/20 text-lg font-bold text-white">

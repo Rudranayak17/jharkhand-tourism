@@ -4,7 +4,7 @@ import { MapPin, Users, Calendar } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { parse, isValid } from "date-fns";
 import { scaleOnHover } from "@/utils/animations";
-import { IMAGE_URL } from "@/store/store";
+import { mediaUrl } from "@/store/store";
 import { Button } from "@/components/ui/button";
 
 interface StartDate {
@@ -61,7 +61,7 @@ const formatDate = (date: Date): string => {
 export const TripCard = ({ trip }: TripCardProps) => {
   const navigate = useNavigate();
   const today = new Date();
-  const bannerURL = trip.banner ? IMAGE_URL + trip.banner : undefined;
+  const bannerURL = trip.banner ? mediaUrl(trip.banner) : undefined;
   const readonly = trip?.readonly || false;
 
   // Convert all start dates to objects with Date and seats, filter valid ones

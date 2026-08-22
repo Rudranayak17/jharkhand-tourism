@@ -350,7 +350,7 @@ const BookingPage = () => {
 
     // Title
     doc.setFontSize(16);
-    doc.text("Sunshine Holiday Packages", pageWidth / 2, 16, {
+    doc.text("Jharkhand Tourism", pageWidth / 2, 16, {
       align: "center",
     });
     doc.setFontSize(10);
@@ -1041,6 +1041,119 @@ const BookingPage = () => {
     setSelectedRoomCount((prev) => Math.max(1, prev - 1));
   };
 
+  const completeDemoBooking = async (
+    paymentDetail: any,
+    amountToPay: number,
+    totalAmount: number,
+  ) => {
+    if (!passengers.length || !passengers[0]?.phoneNumber) {
+      toast.error("Please add at least one passenger with a phone number.");
+      setIsSubmitting(false);
+      throw new Error("Missing passenger contact");
+    }
+
+    const formattedSeats = isStayInterconnected
+      ? [
+          ...selectedGoingSeats.map((s) => {
+            const [busIndex, seat] = s.split("-");
+            return {
+              seat,
+              busIndex: Number(busIndex),
+              leg: "going" as const,
+            };
+          }),
+          ...selectedComingSeats.map((s) => {
+            const [busIndex, seat] = s.split("-");
+            return {
+              seat,
+              busIndex: Number(busIndex),
+              leg: "coming" as const,
+            };
+          }),
+        ]
+      : selectedDate?.seats === 20 || selectedDate?.seats === 32
+        ? selectedSeats.map((s) => {
+            const [busIndex, seat] = s.split("-");
+            return {
+              seat,
+              busIndex: Number(busIndex),
+              leg: "single" as const,
+            };
+          })
+        : passengers.map(() => ({
+            seat: "N/A",
+            busIndex: 0,
+            leg: "single" as const,
+          }));
+
+    const advancePaid =
+      paymentOption === "advance" ? amountToPay : totalAmount;
+    const remainingBalance =
+      paymentOption === "advance" ? totalAmount - advancePaid : 0;
+    const paymentStatus = paymentOption === "advance" ? "advance" : "full";
+
+    const bookingPayload = {
+      tripId,
+      selectedPackage: selectedPackage?._id || null,
+      selectedRoomChoice: selectedRoomChoice?._id || null,
+      roomCount: selectedRoomChoice ? selectedRoomCount : 0,
+      price: totalAmount,
+      advancePaid,
+      remainingBalance,
+      paymentStatus,
+      selectedDate: formatDateToString(selectedDate),
+      passengers,
+      selectedSeats: formattedSeats,
+    };
+
+    if (!bookingPayload.selectedSeats.length) {
+      throw new Error("No seats selected");
+    }
+
+    await createBooking(bookingPayload).unwrap();
+    toast.success("Demo booking confirmed — no real payment was charged.");
+
+    setInvoiceModalOpen(true);
+    setInvoiceGenerating(true);
+    setInvoiceError(null);
+
+    try {
+      const isSeatLayout =
+        selectedDate?.seats === 20 || selectedDate?.seats === 32;
+      const invoiceSeatKeys = isStayInterconnected
+        ? [...selectedGoingSeats, ...selectedComingSeats]
+        : selectedSeats;
+      const selectedSeatsFormatted =
+        isSeatLayout || isStayInterconnected
+          ? buildSeatsOnlySummary(invoiceSeatKeys)
+          : "N/A";
+      const busDetailsRows = buildBusDetailsRows(
+        invoiceSeatKeys,
+        selectedDate,
+      );
+
+      const { url, filename } = await generateInvoicePDF({
+        bookingId: String(paymentDetail?.id || "DEMO-BOOKING"),
+        paymentStatus,
+        totalAmount,
+        amountPaid: advancePaid,
+        remaining: remainingBalance,
+        selectedSeatsFormatted,
+        busDetailsRows,
+      });
+
+      setInvoiceBlobUrl(url);
+      setInvoiceFilename(filename);
+      setInvoiceGenerating(false);
+    } catch (e: any) {
+      console.error("Invoice generate error:", e);
+      setInvoiceError("Invoice generation failed. You can still continue.");
+      setInvoiceGenerating(false);
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
   const handlePayment = async (
     paymentDetail: any,
     amountToPay: number,
@@ -1059,7 +1172,7 @@ const BookingPage = () => {
         key: RAZORPAY_API_KEY,
         amount: paymentDetail.amount, // paise
         currency: paymentDetail.currency,
-        name: "Sunshine Holiday Packages",
+        name: "Jharkhand Tourism",
         description: `Booking for ${trip?.location || "Trip"} on ${
           selectedDate ? formatDateToString(selectedDate) : ""
         }`,
@@ -1436,9 +1549,6 @@ const handleProceed = async () => {
       throw new Error("Invalid amount calculation");
     }
 
-    // ---------------------------
-    // CREATE PAYMENT ORDER
-    // ---------------------------
     const respPayment = await createPayment({
       amount: amountToPay,
     }).unwrap();
@@ -1544,8 +1654,50 @@ const handleProceed = async () => {
           </div>
         </div>
       )}
+      <div className="sticky top-[4.5rem] z-40 border-b border-orange-100 bg-white/95 px-4 py-3 shadow-md backdrop-blur lg:top-[7.25rem]">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3">
+          <div className="min-w-0">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-orange-600">
+              {step === "select-seats" ? "Step 1" : "Step 2"}
+            </p>
+            <p className="truncate text-sm font-bold text-slate-900">
+              {step === "select-seats"
+                ? "Choose seats, then continue"
+                : "Confirm details and pay"}
+            </p>
+            <label className="mt-1 flex cursor-pointer items-center gap-2 text-xs text-slate-600">
+              <input
+                type="checkbox"
+                checked={acceptedTerms}
+                onChange={(e) => setAcceptedTerms(e.target.checked)}
+                className="h-3.5 w-3.5 rounded border-slate-300 text-orange-500 focus:ring-orange-400"
+              />
+              I agree to Terms &amp; Conditions
+            </label>
+          </div>
+          <Button
+            onClick={() => handleProceed()}
+            disabled={
+              !acceptedTerms ||
+              !selectedDate ||
+              isSubmitting ||
+              (isSeatLayoutTrip &&
+                step === "select-seats" &&
+                selectedSeats.length < minSeatsPerBooking)
+            }
+            className="rounded-xl bg-gradient-to-r from-orange-500 to-orange-600 px-6 py-5 text-sm font-bold text-white shadow-md hover:from-orange-600 hover:to-orange-700 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:from-slate-300 disabled:to-slate-300 disabled:text-slate-500"
+          >
+            {isSubmitting && (
+              <FaSpinner className="mr-2 inline animate-spin" />
+            )}
+            {isSeatLayoutTrip && step === "select-seats"
+              ? "Proceed to Passenger Details"
+              : "Proceed to Payment"}
+          </Button>
+        </div>
+      </div>
       <div
-        className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 ${
+        className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 ${
           isSubmitting ? "pointer-events-none opacity-50" : ""
         }`}
       >
@@ -1869,6 +2021,7 @@ const handleProceed = async () => {
           </div>
 
           <div className="md:col-span-1">
+            <div className="md:sticky md:top-[11.5rem] md:max-h-[calc(100vh-12.5rem)] md:overflow-y-auto md:pb-4">
             <BookingSummary
               numberOfBuses={numberOfBuses}
               seatsPerBus={seatsPerBus}
@@ -1906,6 +2059,7 @@ const handleProceed = async () => {
               }
               cancellationLoading={privacyLoading}
             />
+            </div>
           </div>
         </div>
       </div>
@@ -2610,6 +2764,35 @@ const BookingSummary = ({
       animate="animate"
       className={`space-y-4 ${disabled ? "opacity-50" : ""}`}
     >
+      <Button
+        onClick={() => !disabled && onProceed()}
+        disabled={
+          !acceptedTerms ||
+          (isSeatSelection &&
+            selectedSeats.length < (selectedDate?.minSeatsPerBooking || 1) &&
+            step === "select-seats") ||
+          !selectedDate ||
+          loading ||
+          disabled
+        }
+        className={`w-full rounded-xl py-6 text-base font-bold shadow-md ${
+          (isSeatSelection &&
+            selectedSeats.length === 0 &&
+            step === "select-seats") ||
+          !selectedDate ||
+          loading ||
+          disabled ||
+          !acceptedTerms
+            ? "cursor-not-allowed bg-slate-300 text-slate-500"
+            : "bg-gradient-to-r from-orange-500 to-orange-600 text-white hover:from-orange-600 hover:to-orange-700"
+        }`}
+      >
+        {loading && <FaSpinner className="mr-2 inline animate-spin" />}
+        {isSeatSelection && step === "select-seats"
+          ? "Proceed to Passenger Details"
+          : "Proceed to Payment"}
+      </Button>
+
       {/* Tour Summary */}
       <div className={cardClass}>
         <h3 className="mb-3 text-lg font-bold text-slate-900">Tour Summary</h3>
@@ -2932,7 +3115,7 @@ const BookingSummary = ({
             >
               Terms & Conditions
             </button>{" "}
-            of Sunshine Holiday Packages.
+            of Jharkhand Tourism.
           </span>
         </label>
         <button
@@ -2951,10 +3134,10 @@ const BookingSummary = ({
           Questions about booking? We&apos;re here to help.
         </p>
         <a
-          href="tel:+919975375975"
+          href="tel:+918767989624"
           className="mt-3 block rounded-xl bg-white/15 px-3 py-2 text-center text-sm font-bold backdrop-blur hover:bg-white/25"
         >
-          +91 9975375975
+          +91 8767989624
         </a>
       </div>
 

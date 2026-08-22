@@ -8,7 +8,7 @@ import {
 import { toast } from "react-toastify";
 import { FaSpinner, FaTrash } from "react-icons/fa";
 import { useLocation, useNavigate } from "react-router-dom";
-import { IMAGE_URL } from "@/store/store";
+import { mediaUrl } from "@/store/store";
 import ReactQuill from "react-quill";
 import "react-quill/dist/quill.snow.css";
 import {
@@ -133,7 +133,7 @@ const EditReadonlyTrips: React.FC = () => {
       };
       setTripDetails(updatedDetails);
       if (data?.trip.banner) {
-        setImagePreview(`${IMAGE_URL}${data?.trip.banner}`);
+        setImagePreview(mediaUrl(data?.trip.banner));
       }
     }
   }, [data?.trip, id, stateOptions]);

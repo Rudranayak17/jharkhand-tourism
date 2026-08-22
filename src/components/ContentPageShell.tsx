@@ -57,11 +57,11 @@ export default function ContentPageShell({
   }
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-slate-50">
+    <div className="relative min-h-screen overflow-hidden bg-cream">
       {/* Background decoration */}
       <div className="pointer-events-none absolute inset-0">
-        <div className="absolute inset-x-0 top-0 h-[420px] bg-gradient-to-br from-orange-500 via-orange-400 to-amber-400" />
-        <div className="absolute inset-x-0 top-[320px] h-40 bg-gradient-to-b from-transparent to-slate-50" />
+        <div className="absolute inset-x-0 top-0 h-[420px] bg-gradient-to-br from-forest via-forest-mid to-[#3d6b4f]" />
+        <div className="absolute inset-x-0 top-[320px] h-40 bg-gradient-to-b from-transparent to-cream" />
         <div className="absolute -left-24 top-20 h-64 w-64 rounded-full bg-white/10 blur-3xl" />
         <div className="absolute -right-16 top-40 h-72 w-72 rounded-full bg-amber-200/30 blur-3xl" />
       </div>
@@ -93,7 +93,7 @@ export default function ContentPageShell({
             )}
           </h1>
           {subtitle && !isLoading && (
-            <p className="mx-auto mt-4 max-w-2xl text-base text-orange-50/95 sm:text-lg">
+            <p className="mx-auto mt-4 max-w-2xl text-base text-cream/90 sm:text-lg">
               {subtitle}
             </p>
           )}
@@ -104,9 +104,9 @@ export default function ContentPageShell({
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.08 }}
-          className="overflow-hidden rounded-3xl border border-white/60 bg-white/95 shadow-2xl shadow-orange-900/10 backdrop-blur-xl"
+          className="overflow-hidden rounded-3xl border border-white/60 bg-white/95 shadow-2xl shadow-forest-deep/10 backdrop-blur-xl"
         >
-          <div className="h-1.5 w-full bg-gradient-to-r from-orange-500 via-amber-400 to-orange-400" />
+          <div className="h-1.5 w-full bg-gradient-to-r from-forest via-gold to-terracotta" />
 
           <div className="p-6 sm:p-10 md:p-12">
             {isLoading ? (

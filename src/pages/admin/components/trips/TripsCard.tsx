@@ -4,7 +4,7 @@ import { MapPin, Users, Calendar, Hash, Loader2 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { parse, isValid } from "date-fns";
 import { scaleOnHover } from "@/utils/animations";
-import { IMAGE_URL } from "@/store/store";
+import { mediaUrl } from "@/store/store";
 import { Button } from "@/components/ui/button";
 
 interface StartDate {
@@ -95,9 +95,9 @@ export const TripCard = ({
   }, [trip?.displayIndex, trip?._id]);
 
   const bannerURL = trip?.banner
-    ? `${IMAGE_URL}${trip.banner}`
+    ? mediaUrl(trip.banner)
     : trip?.image
-      ? `${IMAGE_URL}${trip.image}`
+      ? mediaUrl(trip.image)
       : "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b";
 
   const validStartDates = (trip?.startDates ?? [])

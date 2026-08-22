@@ -5,7 +5,7 @@ import { X, MapPin, Calendar, AlertCircle } from "lucide-react";
 import { FaPlus } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 import { useGetGalleryQuery, useDeleteGalleryMutation } from "@/store/api/gallery";
-import { IMAGE_URL } from "@/store/store";
+import { mediaUrl } from "@/store/store";
 
 interface MediaFile {
   path: string;
@@ -181,7 +181,7 @@ const GalleryPage: React.FC = () => {
                 <div className="relative overflow-hidden">
                   {item.mediaType === "image" ? (
                     <img
-                      src={`${IMAGE_URL}${item.path}`}
+                      src={mediaUrl(item.path)}
                       alt={item.location}
                       className="w-full h-auto object-cover transition-transform duration-500 hover:scale-105"
                       loading="lazy"
@@ -189,7 +189,7 @@ const GalleryPage: React.FC = () => {
                   ) : (
                     <div className="relative">
                       <img
-                        src={item.thumbnail ? `${IMAGE_URL}${item.thumbnail}` : `${IMAGE_URL}${item.path}`}
+                        src={mediaUrl(item.thumbnail || item.path)}
                         alt={item.location}
                         className="w-full h-auto object-cover transition-transform duration-500 hover:scale-105"
                         loading="lazy"
@@ -271,14 +271,14 @@ const GalleryPage: React.FC = () => {
               <div className="flex items-center justify-center p-4">
                 {selectedItem.mediaType === "image" ? (
                   <img
-                    src={`${IMAGE_URL}${selectedItem.path}`}
+                    src={mediaUrl(selectedItem.path)}
                     alt={selectedItem.location}
                     className="max-w-full max-h-[80vh] object-contain"
                     loading="lazy"
                   />
                 ) : (
                   <video
-                    src={`${IMAGE_URL}${selectedItem.path}`}
+                    src={mediaUrl(selectedItem.path)}
                     className="max-w-full max-h-[80vh] object-contain"
                     controls
                     autoPlay

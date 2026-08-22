@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { useGetHomeImagesQuery } from "@/store/api/gallery";
 import { useGettripsQuery } from "@/store/api/trips";
-import { IMAGE_URL } from "@/store/store";
+import { mediaUrl } from "@/store/store";
 import {
   AlertCircle,
   Loader2,
@@ -57,7 +57,19 @@ const Hero: React.FC = () => {
 
   const trips = useMemo(() => {
     if (!tripsData) return [];
-    return Array.isArray(tripsData) ? tripsData : tripsData?.data ?? [];
+    const list = Array.isArray(tripsData) ? tripsData : tripsData?.data ?? [];
+    return list.filter((t: any) =>
+      [
+        "Netarhat",
+        "Upper Ghagri Falls",
+        "Lower Ghagri Falls",
+        "Indra Waterfall",
+        "Hargaddi Chokahatu",
+        "Hizla Pahar",
+        "Khunti tribal villages",
+        "Saranda Forest",
+      ].includes(String(t?.state || "").trim())
+    );
   }, [tripsData]);
 
   const suggestions = useMemo(() => {
@@ -103,7 +115,7 @@ const Hero: React.FC = () => {
           <AnimatePresence mode="wait">
             <motion.img
               key={(images as Image[])[currentImage]._id}
-              src={`${IMAGE_URL}${(images as Image[])[currentImage].path}`}
+              src={mediaUrl((images as Image[])[currentImage].path)}
               alt={(images as Image[])[currentImage].originalName || "Travel destination"}
               className="absolute inset-0 h-full w-full object-cover"
               initial={{ opacity: 0, scale: 1.06 }}
@@ -119,7 +131,7 @@ const Hero: React.FC = () => {
             className="absolute inset-0 bg-cover bg-center"
             style={{
               backgroundImage:
-                "url(https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=2000&q=80)",
+                "url(https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=2000&q=80)",
             }}
           />
         )}

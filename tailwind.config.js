@@ -7,8 +7,14 @@ export default {
   	extend: {
   		fontFamily: {
   			sans: [
+  				'Source Sans 3',
   				'Inter var',
   				'sans-serif'
+  			],
+  			display: [
+  				'Playfair Display',
+  				'Georgia',
+  				'serif'
   			]
   		},
   		animation: {
@@ -30,6 +36,23 @@ export default {
   			sm: 'calc(var(--radius) - 4px)'
   		},
   		colors: {
+  			forest: {
+  				DEFAULT: '#1c3d2e',
+  				deep: '#12261c',
+  				mid: '#2f5a43',
+  				soft: '#e8f0ea'
+  			},
+  			terracotta: {
+  				DEFAULT: '#c45c26',
+  				dark: '#9a4318'
+  			},
+  			cream: {
+  				DEFAULT: '#f6f1e6',
+  				dark: '#ebe3d2'
+  			},
+  			gold: {
+  				DEFAULT: '#c9a227'
+  			},
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',
   			card: {

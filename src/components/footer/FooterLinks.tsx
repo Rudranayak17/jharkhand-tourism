@@ -34,7 +34,7 @@ export const FooterLinks = () => {
               <li key={`${category}-${name}`}>
                 <Link
                   to={path}
-                  className="text-sm font-medium text-slate-400 transition-colors duration-200 hover:text-orange-400"
+                  className="text-sm font-medium text-cream/65 transition-colors duration-200 hover:text-gold"
                 >
                   {name}
                 </Link>

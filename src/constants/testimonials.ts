@@ -3,37 +3,37 @@ import type { Testimonial } from '../types/testimonial';
 export const testimonials: Testimonial[] = [
   {
     id: 1,
-    content: "It was indeed a great experience with sunshine holiday tour. We recently planned Mahabaleshwar one day tour with them and it was full of 'Paisa vasool' feeling. Our trip guide and co-ordinator Mrs. Afreen mam made all of us comfortable and provided all the information regarding various points, food, and all other ancillary things. The most important thing was she clicked all our pics even solo pics and helped us shoot our awesome reels. It was like cherry on the cake. In a nutshell, we all enjoyed it to the fullest extent. Thanks a million to Sunshine tour package.✌🏻",
-    author: "Vaibhav Chincholikar",
+    content: "Netarhat sunrise from Magnolia Point was the calmest morning of the year. Pine wind, no crowds, and the demo booking made it easy to lock seats from Ranchi.",
+    author: "Anjali Kujur",
     role: "Traveler",
-   image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e"
+    image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4"
   },
   {
     id: 2,
-    content: "The Alibaugh trip with sunshine holidays was a very nice experience. Coordinators Naaz mam were also very decent, sweet, nice, and helpful throughout our trip.",
-    author: "Rutuja Salunke",
-    role: "Traveler",
-    image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e"
+    content: "Upper Ghagri trek plus the orchard path was exactly the eco-adventure we wanted. Guide knew every bird call. Will do Lower Ghagri next.",
+    author: "Rohit Minz",
+    role: "Trekker",
+    image: "https://images.unsplash.com/photo-1432405972618-c60b0225b8c9"
   },
   {
     id: 3,
-    content: "Awesome! One of the best memorable trips that we experienced for Matheran with sunshine holiday. The management was excellent, ensuring everything went smoothly and also the best journey with a reasonable price. Thank you Sunshine Holidays 🔥🔥💓💓....",
-    author: "Shekhar Patil",
-    role: "Explorer",
-   image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e"
+    content: "Hargaddi Chokahatu is staggering — thousands of Munda stones. Our interpreter explained the burial field without turning it into a circus.",
+    author: "Priya Munda",
+    role: "Heritage walker",
+    image: "https://images.unsplash.com/photo-1519904981063-b0cf448d479e"
   },
   {
     id: 4,
-    content: "My Diveagar trip was amazing with sunshine holidays, and the co-ordinator Aayan was a very good tour co-ordinator. It was very convenient and very well organized.",
-    author: "Ajay Kamble",
+    content: "Khunti homestay felt like staying with family. Courtyard dinner, farm walk at dawn. Not a hotel, and that is the point.",
+    author: "Sameer Toppo",
     role: "Traveler",
-   image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e"
+    image: "https://images.unsplash.com/photo-1469474968028-56623f02e42e"
   },
   {
     id: 5,
-    content: "I had done three trips with sunshine holiday one-day tour! The packages were wonderful, and the team is very co-operative. We had a lot of fun at Diveagar, Shrivardhan, and Alibag trips. Well organized, enjoyable, and stress-free. Very comfortable even for solo trips. Ayaan and Naaz are the very good tour co-ordinators. Looking forward to the next trip! 🤩",
-    author: "Ajay Rathee",
-    role: "Traveler",
-    image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e"
+    content: "Saranda is a sea of sal. Quiet trail, elephants far off, and a naturalist who actually knew the forest. Jharkhand-only was the right call.",
+    author: "Neha Tirkey",
+    role: "Explorer",
+    image: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e"
   }
 ] as const;

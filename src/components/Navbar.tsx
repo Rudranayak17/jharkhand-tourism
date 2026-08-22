@@ -14,12 +14,12 @@ import {
   PlaneTakeoff,
   LayoutGrid,
 } from "lucide-react";
-import logo1 from "../asserts/Screen-Recording-2025-06-02-18-unscreen.gif";
+import JharkhandLogo from "@/components/brand/JharkhandLogo";
 import { logout, selectCurrentUser } from "@/store/reducer/auth";
 import { useDispatch, useSelector } from "react-redux";
 import * as Dialog from "@radix-ui/react-dialog";
 import { cn } from "@/lib/utils";
-import { useGettripsQuery, useSpecial_sectionsQuery } from "@/store/api/trips";
+import { useGettripsQuery } from "@/store/api/trips";
 import { useTranslation } from "react-i18next";
 import {
   TOUR_TYPE_LABELS,
@@ -29,11 +29,12 @@ import {
   getTripDestination,
   getUniqueDestinations,
   slugify,
+  filterJharkhandTrips,
 } from "@/utils/tripDestinations";
 
 type OpenMenu = "tour" | "special" | "more" | "admin" | null;
 
-const HELPLINE = "+91 9975375975";
+const HELPLINE = "+91 8767989624";
 
 export const Navbar: React.FC = () => {
   const { t } = useTranslation();
@@ -78,11 +79,11 @@ export const Navbar: React.FC = () => {
   }, []);
 
   const { data: tripsData } = useGettripsQuery({});
-  const { data: specialSections = [] } = useSpecial_sectionsQuery({});
 
   const trips = useMemo(() => {
     if (!tripsData) return [];
-    return Array.isArray(tripsData) ? tripsData : tripsData?.data ?? [];
+    const list = Array.isArray(tripsData) ? tripsData : tripsData?.data ?? [];
+    return filterJharkhandTrips(list);
   }, [tripsData]);
 
   const categories = useMemo(() => getCategoriesFromTrips(trips), [trips]);
@@ -150,21 +151,12 @@ export const Navbar: React.FC = () => {
     <>
       <div
         ref={navRef}
-        className="sticky top-0 z-50 w-full border-b border-slate-200/80 bg-white shadow-sm"
+        className="sticky top-0 z-50 w-full border-b border-forest/10 bg-cream/95 shadow-sm backdrop-blur-md"
       >
         {/* ========== TOP BAR ========== */}
-        <div className="border-b border-slate-100 bg-white">
+        <div className="border-b border-forest/10 bg-cream">
           <div className="mx-auto flex  flex-wrap items-center gap-3 px-4 py-2.5 sm:px-6 lg:px-8">
-            <Link to="/" className="flex shrink-0 items-center gap-2">
-              <img
-                src={logo1}
-                alt="Sunshine Holiday Packages"
-                className="h-12 w-auto object-contain sm:h-14"
-              />
-              <span className="hidden text-sm font-bold text-slate-900 sm:block lg:text-base">
-                Sunshine Holiday Packages
-              </span>
-            </Link>
+            <JharkhandLogo />
 
             {/* Search */}
             <div className="relative order-last w-full flex-1 md:order-none md:mx-4 md:max-w-md lg:max-w-lg">
@@ -173,7 +165,7 @@ export const Navbar: React.FC = () => {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={t("nav.searchPlaceholder") || "Search Trips"}
-                className="w-full rounded-full border border-slate-200 bg-slate-50 py-2 pl-9 pr-4 text-sm outline-none transition focus:border-orange-400 focus:bg-white focus:ring-2 focus:ring-orange-200"
+                className="w-full rounded-full border border-forest/15 bg-white py-2 pl-9 pr-4 text-sm outline-none transition focus:border-terracotta focus:bg-white focus:ring-2 focus:ring-terracotta/20"
               />
               {query && (
                 <div className="absolute top-11 z-[60] w-full overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl">
@@ -207,17 +199,17 @@ export const Navbar: React.FC = () => {
 
             {/* Trust + helpline */}
             <div className="ml-auto hidden items-center gap-3 lg:flex">
-              <div className="flex items-center gap-1.5 rounded-full border border-orange-100 bg-orange-50 px-2.5 py-1 text-[11px] font-semibold text-orange-800">
+              <div className="flex items-center gap-1.5 rounded-full border border-forest/15 bg-forest-soft px-2.5 py-1 text-[11px] font-semibold text-forest">
                 <Award className="h-3.5 w-3.5" />
-                Best Maharashtra
+                Land of forests
               </div>
-              <div className="flex items-center gap-1.5 rounded-full border border-slate-100 bg-slate-50 px-2.5 py-1 text-[11px] font-semibold text-slate-700">
-                <Users className="h-3.5 w-3.5 text-orange-500" />
-                100K+ Happy Travellers
+              <div className="flex items-center gap-1.5 rounded-full border border-forest/10 bg-white px-2.5 py-1 text-[11px] font-semibold text-forest-mid">
+                <Users className="h-3.5 w-3.5 text-terracotta" />
+                Ranchi · Latehar · Khunti
               </div>
               <a
                 href={`tel:${HELPLINE.replace(/\s/g, "")}`}
-                className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-orange-500 to-orange-600 px-3 py-1.5 text-xs font-bold text-white shadow-sm"
+                className="inline-flex items-center gap-1.5 rounded-full bg-forest px-3 py-1.5 text-xs font-bold text-cream shadow-sm"
               >
                 <Phone className="h-3.5 w-3.5" />
                 {HELPLINE}
@@ -247,7 +239,7 @@ export const Navbar: React.FC = () => {
             <div className="ml-auto flex items-center gap-2 lg:hidden">
               <a
                 href={`tel:${HELPLINE.replace(/\s/g, "")}`}
-                className="rounded-full bg-orange-500 p-2 text-white"
+                className="rounded-full bg-forest p-2 text-cream"
               >
                 <Phone className="h-4 w-4" />
               </a>
@@ -264,7 +256,7 @@ export const Navbar: React.FC = () => {
 
         {/* ========== BOTTOM NAV (desktop) — expand on hover ========== */}
         <div
-          className="relative hidden border-b border-slate-100 bg-slate-50/80 lg:block"
+          className="relative hidden border-b border-forest/10 bg-white/70 lg:block"
           onMouseLeave={scheduleCloseNavMenu}
           onMouseEnter={clearCloseMenuTimer}
         >
@@ -279,14 +271,14 @@ export const Navbar: React.FC = () => {
             )}
 
             <NavItem
-              label="Tour"
+              label="Experiences"
               active={openMenu === "tour"}
               onMouseEnter={() => openNavMenu("tour")}
               hasDropdown
             />
 
             <NavItem
-              label="Special trips"
+              label="Places"
               active={openMenu === "special"}
               onMouseEnter={() => openNavMenu("special")}
               hasDropdown
@@ -512,57 +504,26 @@ export const Navbar: React.FC = () => {
             </div>
           )}
 
-          {/* ---- Special trips dropdown ---- */}
+          {/* ---- Places dropdown ---- */}
           {openMenu === "special" && (
             <div
-              className="absolute left-0 right-0 top-full z-50 border-b border-slate-200 bg-white shadow-xl"
+              className="absolute left-0 right-0 top-full z-50 border-b border-forest/10 bg-cream shadow-xl"
               onMouseEnter={clearCloseMenuTimer}
             >
-              <div className="mx-auto flex max-w-7xl flex-wrap gap-4 px-4 py-5 sm:px-6 lg:px-8">
-                <Link
-                  to="/#special-trips"
-                  onClick={() => setOpenMenu(null)}
-                  className="w-52 rounded-xl border border-orange-100 bg-orange-50 p-4 transition hover:border-orange-300 hover:shadow-sm"
-                >
-                  <p className="text-sm font-bold text-orange-800">
-                    Special trips
-                  </p>
-                  <p className="mt-1 text-xs text-orange-700/80">
-                    Special trips designed for special persons
-                  </p>
-                </Link>
-                <div className="flex flex-wrap gap-2">
-                  {(specialSections as any[]).length > 0 ? (
-                    (specialSections as any[]).map((sec) => (
-                      <Link
-                        key={sec._id}
-                        to={`/#special-${sec._id}`}
-                        onClick={() => setOpenMenu(null)}
-                        className="rounded-xl border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-800 hover:border-orange-300 hover:bg-orange-50"
-                      >
-                        {sec.title}
-                      </Link>
-                    ))
-                  ) : (
-                    <>
-                      {[
-                        "Special Summer trips",
-                        "Special Winter trips",
-                        "Special Monsoon trips",
-                        "Special Beach trips",
-                      ].map((label) => (
-                        <Link
-                          key={label}
-                          to="/#special-trips"
-                          onClick={() => setOpenMenu(null)}
-                          className="rounded-xl border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-800 hover:border-orange-300 hover:bg-orange-50"
-                        >
-                          {label}
-                        </Link>
-                      ))}
-                    </>
-                  )}
-                </div>
+              <div className="mx-auto grid max-w-7xl grid-cols-2 gap-3 px-4 py-6 sm:grid-cols-4 sm:px-6 lg:px-8">
+                {destinations.map((dest) => (
+                  <Link
+                    key={dest}
+                    to={`/destinations/${slugify(dest)}`}
+                    onClick={() => setOpenMenu(null)}
+                    className="rounded-2xl border border-forest/10 bg-white px-4 py-3 text-sm font-semibold text-forest transition hover:border-terracotta/40 hover:bg-forest-soft"
+                  >
+                    <span className="flex items-center gap-2">
+                      <MapPin className="h-3.5 w-3.5 text-terracotta" />
+                      {dest}
+                    </span>
+                  </Link>
+                ))}
               </div>
             </div>
           )}
@@ -655,18 +616,25 @@ export const Navbar: React.FC = () => {
       {/* Mobile drawer */}
       <Dialog.Root open={isDrawerOpen} onOpenChange={setIsDrawerOpen}>
         <Dialog.Portal>
-          <Dialog.Overlay className="fixed inset-0 z-40 bg-black/40" />
-          <Dialog.Content className="fixed top-0 right-0 z-50 flex h-full w-80 flex-col overflow-y-auto bg-white p-5 shadow-xl">
-            <div className="mb-4 flex items-center justify-between">
-              <span className="font-bold text-slate-900">Menu</span>
-              <button type="button" onClick={() => setIsDrawerOpen(false)}>
+          <Dialog.Overlay className="fixed inset-0 z-40 bg-forest-deep/50 backdrop-blur-sm" />
+          <Dialog.Content className="fixed inset-y-0 right-0 z-50 flex h-full w-[min(22rem,92vw)] flex-col overflow-y-auto bg-cream p-5 shadow-2xl">
+            <div className="mb-6 flex items-center justify-between">
+              <JharkhandLogo compact to="/" />
+              <button
+                type="button"
+                onClick={() => setIsDrawerOpen(false)}
+                className="rounded-full bg-white p-2 text-forest shadow-sm"
+              >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
+            <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.22em] text-terracotta">
+              Plan a journey
+            </p>
             <div className="space-y-1">
               <MobileLink to="/trips" onClick={() => setIsDrawerOpen(false)}>
-                All Tours
+                All experiences
               </MobileLink>
               {categories.map((cat) => (
                 <MobileLink
@@ -677,79 +645,87 @@ export const Navbar: React.FC = () => {
                   {TOUR_TYPE_LABELS[cat] || cat}
                 </MobileLink>
               ))}
-              <p className="px-2 pt-3 text-xs font-bold uppercase text-orange-600">
-                Destinations
-              </p>
+            </div>
+
+            <p className="mb-2 mt-6 text-[10px] font-bold uppercase tracking-[0.22em] text-terracotta">
+              Places in Jharkhand
+            </p>
+            <div className="grid grid-cols-1 gap-1.5">
               {destinations.slice(0, 12).map((d) => (
-                <MobileLink
+                <Link
                   key={d}
                   to={`/destinations/${slugify(d)}`}
                   onClick={() => setIsDrawerOpen(false)}
+                  className="flex items-center gap-2 rounded-xl bg-white px-3 py-2.5 text-sm font-semibold text-forest shadow-sm ring-1 ring-forest/5"
                 >
+                  <MapPin className="h-3.5 w-3.5 text-terracotta" />
                   {d}
-                </MobileLink>
+                </Link>
               ))}
+            </div>
+
+            <div className="mt-6 space-y-1 border-t border-forest/10 pt-4">
               <MobileLink to="/gallery" onClick={() => setIsDrawerOpen(false)}>
-                {t("nav.gallery")}
-              </MobileLink>
-              <MobileLink to="/contact" onClick={() => setIsDrawerOpen(false)}>
-                {t("nav.contact")}
-              </MobileLink>
-              <MobileLink to="/testimonials" onClick={() => setIsDrawerOpen(false)}>
-                Testimonials
+                Gallery
               </MobileLink>
               <MobileLink to="/about-us" onClick={() => setIsDrawerOpen(false)}>
-                About Us
+                About
+              </MobileLink>
+              <MobileLink to="/testimonials" onClick={() => setIsDrawerOpen(false)}>
+                Stories
+              </MobileLink>
+              <MobileLink to="/contact" onClick={() => setIsDrawerOpen(false)}>
+                Visit desk
               </MobileLink>
               <MobileLink
                 to="/privacy-policy"
                 onClick={() => setIsDrawerOpen(false)}
               >
-                Privacy Policy
+                Privacy
               </MobileLink>
               <MobileLink
                 to="/terms-condition"
                 onClick={() => setIsDrawerOpen(false)}
               >
-                Terms & Conditions
+                Terms
               </MobileLink>
-              {user?.role === "admin" && (
+            </div>
+            {user?.role === "admin" && (
+              <MobileLink
+                to="/admin/dashboard"
+                onClick={() => setIsDrawerOpen(false)}
+              >
+                Admin
+              </MobileLink>
+            )}
+            {user ? (
+              <>
                 <MobileLink
-                  to="/admin/dashboard"
+                  to="/profile"
                   onClick={() => setIsDrawerOpen(false)}
                 >
-                  Admin
+                  {t("nav.profile")}
                 </MobileLink>
-              )}
-              {user ? (
-                <>
-                  <MobileLink
-                    to="/profile"
-                    onClick={() => setIsDrawerOpen(false)}
-                  >
-                    {t("nav.profile")}
-                  </MobileLink>
-                  <button
-                    type="button"
-                    onClick={handleLogout}
-                    className="mt-2 w-full rounded-xl bg-orange-500 py-2.5 text-sm font-bold text-white"
-                  >
-                    {t("nav.logout")}
-                  </button>
-                </>
-              ) : (
                 <button
                   type="button"
-                  onClick={() => {
-                    setIsDrawerOpen(false);
-                    navigate("/signin");
-                  }}
-                  className="mt-2 w-full rounded-xl bg-orange-500 py-2.5 text-sm font-bold text-white"
+                  onClick={handleLogout}
+                  className="mt-4 w-full rounded-full bg-forest py-2.5 text-sm font-bold text-cream"
                 >
-                  {t("nav.signIn")}
+                  {t("nav.logout")}
                 </button>
-              )}
-            </div>
+              </>
+            ) : (
+              <button
+                type="button"
+                onClick={() => {
+                  setIsDrawerOpen(false);
+                  navigate("/signin");
+                }}
+                className="mt-4 w-full rounded-full bg-terracotta py-2.5 text-sm font-bold text-white"
+              >
+                Book as guest
+              </button>
+            )}
           </Dialog.Content>
         </Dialog.Portal>
       </Dialog.Root>
@@ -775,8 +751,8 @@ function NavItem({
       className={cn(
         "inline-flex items-center gap-1 px-4 py-3 text-sm font-semibold transition",
         active
-          ? "border-b-2 border-orange-500 text-orange-600"
-          : "border-b-2 border-transparent text-slate-700 hover:text-orange-600"
+          ? "border-b-2 border-terracotta text-terracotta"
+          : "border-b-2 border-transparent text-forest hover:text-terracotta"
       )}
     >
       {label}
@@ -802,7 +778,7 @@ function MobileLink({
     <Link
       to={to}
       onClick={onClick}
-      className="block rounded-lg px-3 py-2.5 text-sm font-semibold text-slate-800 hover:bg-orange-50"
+      className="block rounded-lg px-3 py-2.5 text-sm font-semibold text-forest hover:bg-forest-soft"
     >
       {children}
     </Link>

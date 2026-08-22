@@ -6,6 +6,7 @@ import { FaArrowLeft, FaArrowRight } from 'react-icons/fa';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
+import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import TranslatedText from '@/components/TranslatedText';
 import TripCard from '@/pages/trips/TripCard';
@@ -48,14 +49,7 @@ const SpecialSections = () => {
   }
 
   if (error) {
-    return (
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 bg-white">
-        <div className="bg-red-50 border border-red-200 text-red-800 px-6 py-4 rounded-lg shadow-sm" role="alert">
-          <strong className="font-semibold">Something went wrong! </strong>
-          <span className="block sm:inline">Please try again later.</span>
-        </div>
-      </div>
-    );
+    return null;
   }
 
   if (specialSections.length === 0) {
@@ -82,10 +76,18 @@ const SpecialSections = () => {
         </div>
 
         <div className="space-y-14 sm:space-y-16">
-          {specialSections.map((section: SpecialSection) => (
-            <div
+          {specialSections.map((section: SpecialSection, sIdx: number) => (
+            <motion.div
               key={section._id}
               id={`special-${section._id}`}
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{
+                duration: 0.6,
+                delay: sIdx * 0.08,
+                ease: [0.22, 1, 0.36, 1],
+              }}
               className="scroll-mt-36 bg-white rounded-3xl shadow-sm overflow-hidden border border-slate-100 hover:shadow-lg transition-shadow duration-300"
             >
               <div className="p-6 sm:p-8 md:p-10">
@@ -163,7 +165,7 @@ const SpecialSections = () => {
                   <div className={`pagination-${section._id} flex justify-center gap-3 mt-8`}></div>
                 )}
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>

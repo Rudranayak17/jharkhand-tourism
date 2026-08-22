@@ -21,7 +21,7 @@ import {
   useCreateReviewMutation,
   useGetbookingIDQuery,
 } from "@/store/api/booking";
-import { IMAGE_URL } from "@/store/store";
+import { mediaUrl } from "@/store/store";
 
 const ReviewCreatePage = () => {
   const navigate = useNavigate();
@@ -113,7 +113,7 @@ const ReviewCreatePage = () => {
           {booking?.trip?.banner && (
             <div className="relative h-48 md:h-64 w-full overflow-hidden">
               <img
-                src={IMAGE_URL+booking.trip.banner}
+                src={mediaUrl(booking.trip.banner)}
                 alt={booking.trip.title}
                 className="w-full h-full object-cover"
               />

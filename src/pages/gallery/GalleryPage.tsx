@@ -14,8 +14,9 @@ import {
   Camera,
 } from "lucide-react";
 import { useGetGalleryQuery } from "@/store/api/gallery";
-import { IMAGE_URL } from "@/store/store";
+import { mediaUrl } from "@/store/store";
 import { useTranslation } from "react-i18next";
+import { TOURISM_GALLERY } from "@/constants/tourismGallery";
 
 interface MediaFile {
   path: string;
@@ -51,16 +52,23 @@ const GalleryPage: React.FC = () => {
   const { data, isLoading } = useGetGalleryQuery();
 
   useEffect(() => {
-    if (data) {
-      const transformedGallery = (data as any[]).map((item) => ({
-        ...item,
-        file: {
-          path: item.path,
-          originalName: item.originalName,
-        },
-      }));
-      setGallery(transformedGallery);
-    }
+    const fromApi = Array.isArray(data)
+      ? (data as any[]).map((item) => ({
+          ...item,
+          file: {
+            path: item.path,
+            originalName: item.originalName,
+          },
+        }))
+      : [];
+    const seen = new Set(fromApi.map((i) => mediaUrl(i.path)));
+    const extras = TOURISM_GALLERY.filter(
+      (item) => !seen.has(mediaUrl(item.path))
+    ).map((item) => ({
+      ...item,
+      file: { path: item.path, originalName: item.originalName },
+    }));
+    setGallery([...extras, ...fromApi]);
   }, [data]);
 
   useEffect(() => {
@@ -94,7 +102,7 @@ const GalleryPage: React.FC = () => {
   };
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-gradient-to-br from-orange-50 via-white to-amber-50 pt-20 pb-16">
+    <div className="relative min-h-screen overflow-hidden bg-cream pt-20 pb-16">
       {/* Soft orange ambient blobs */}
       <div className="pointer-events-none fixed inset-0 overflow-hidden">
         <div className="absolute -right-32 -top-32 h-80 w-80 rounded-full bg-orange-300/25 blur-3xl" />
@@ -110,12 +118,12 @@ const GalleryPage: React.FC = () => {
           transition={{ duration: 0.4 }}
           className="mb-5 pt-2 text-center sm:mb-6 sm:pt-3"
         >
-          <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-orange-200 bg-white/80 px-3 py-1 text-xs font-semibold text-orange-600 shadow-sm backdrop-blur-sm">
+          <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-forest/15 bg-white/80 px-3 py-1 text-xs font-semibold text-forest shadow-sm backdrop-blur-sm">
             <Sparkles className="h-3 w-3" />
             {t("gallery.badge")}
           </div>
 
-          <h1 className="bg-gradient-to-r from-slate-900 via-orange-600 to-amber-500 bg-clip-text text-3xl font-bold tracking-tight text-transparent sm:text-4xl">
+          <h1 className="font-display text-3xl font-bold tracking-tight text-forest sm:text-5xl">
             {t("gallery.title")}
           </h1>
 
@@ -191,7 +199,7 @@ const GalleryPage: React.FC = () => {
             {gallery.map((item, index) => {
               const isHovered = hoveredItem === item._id;
               const isLiked = likedItems.has(item._id);
-              const src = `${IMAGE_URL}${item.path}`;
+              const src = mediaUrl(item.path);
 
               return (
                 <motion.article
@@ -329,13 +337,13 @@ const GalleryPage: React.FC = () => {
               <div className="relative flex max-h-[58vh] flex-1 items-center justify-center bg-gradient-to-br from-slate-900 to-orange-950 sm:max-h-[92vh]">
                 {selectedItem.mediaType === "image" ? (
                   <img
-                    src={`${IMAGE_URL}${selectedItem.path}`}
+                    src={mediaUrl(selectedItem.path)}
                     alt={selectedItem.location}
                     className="max-h-[58vh] w-full object-contain sm:max-h-[92vh]"
                   />
                 ) : (
                   <video
-                    src={`${IMAGE_URL}${selectedItem.path}`}
+                    src={mediaUrl(selectedItem.path)}
                     className="max-h-[58vh] w-full object-contain sm:max-h-[92vh]"
                     controls
                     autoPlay
@@ -384,7 +392,7 @@ const GalleryPage: React.FC = () => {
                     {likedItems.has(selectedItem._id) ? "Liked" : "Like"}
                   </button>
                   <a
-                    href={`${IMAGE_URL}${selectedItem.path}`}
+                    href={mediaUrl(selectedItem.path)}
                     download
                     target="_blank"
                     rel="noopener noreferrer"
@@ -400,7 +408,7 @@ const GalleryPage: React.FC = () => {
                         navigator
                           .share({
                             title: selectedItem.location,
-                            url: `${IMAGE_URL}${selectedItem.path}`,
+                            url: mediaUrl(selectedItem.path),
                           })
                           .catch(() => {});
                       }
@@ -415,7 +423,7 @@ const GalleryPage: React.FC = () => {
                 <div className="mt-auto rounded-2xl border border-orange-100 bg-white/80 p-4 pt-5">
                   <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-orange-600">
                     <Eye className="h-3.5 w-3.5" />
-                    Sunshine Gallery
+                    Jharkhand Tourism
                   </div>
                   <p className="mt-2 text-xs leading-relaxed text-slate-500">
                     Press Esc or click outside to close this memory.

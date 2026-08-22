@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { fadeInUp, staggerChildren } from "../../utils/animations";
 import { useGetAllBlogsQuery } from "@/store/api/blogs";
 import { BlogCard } from "./BlogCard";
-import logo1 from "../../asserts/logo_sunshine.gif"; // Video logo import
+import JharkhandLogo from "@/components/brand/JharkhandLogo";
 
 // Skeleton loader component for the blog cards
 const SkeletonLoader = () => (
@@ -62,11 +62,9 @@ const BlogPage = () => {
               variants={fadeInUp}
               className="col-span-full text-center text-gray-600 text-4xl flex flex-col items-center space-y-4"
             >
-              <img
-                src={logo1}
-                alt="Sunshine Holiday Packages Logo"
-                className="w-64 mx-auto mb-6 rounded-lg shadow-lg"
-              />
+              <div className="mb-6 flex justify-center">
+                <JharkhandLogo />
+              </div>
               <p className="text-2xl">Adding Blogs soon. Stay tuned!</p>{" "}
               {/* Larger text */}
             </motion.div>

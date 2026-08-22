@@ -8,46 +8,30 @@
 
 /** Preset destinations shown in Create/Edit trip State dropdown. */
 export const PRESET_STATES = [
-  "Mahabaleshwar",
-  "Matheran",
-  "Lonavala",
-  "Khandala",
-  "Devkund",
-  "Panchgani",
-  "Alibaug",
-  "Konkan",
-  "Kokan",
-  "Tarkarli",
-  "Ganpatipule",
-  "Murud",
-  "Harihareshwar",
-  "Raigad",
-  "Rajgad",
-  "Sinhagad",
-  "Bhandardara",
-  "Igatpuri",
-  "Lavasa",
-  "Shirdi",
-  "Nashik",
-  "Pune",
-  "Mumbai",
-  "Goa",
-  "Ooty",
-  "Manali",
-  "Kerala",
-  "Jaipur",
-  "Bangalore",
-  "Bengaluru",
+  "Netarhat",
+  "Upper Ghagri Falls",
+  "Lower Ghagri Falls",
+  "Indra Waterfall",
+  "Hargaddi Chokahatu",
+  "Hizla Pahar",
+  "Khunti tribal villages",
+  "Saranda Forest",
 ] as const;
+
+export const JHARKHAND_DESTINATIONS = [...PRESET_STATES];
 
 /** @deprecated use PRESET_STATES — kept for keyword fallback matching */
 export const DESTINATION_KEYWORDS = [...PRESET_STATES];
 
 export const TOUR_TYPE_LABELS: Record<string, string> = {
+  Eco: "Eco",
+  "Eco/Adventure": "Eco / Adventure",
+  "Hidden/Eco": "Hidden / Eco",
+  "Cultural/Heritage": "Cultural / Heritage",
+  Cultural: "Cultural",
+  "Rural/Cultural": "Rural / Cultural",
   "One Day Tours": "One Day Tour",
   "Stay Package": "Stay Packages",
-  "Domestic Tours": "Domestic Packages",
-  "Educational Tours": "Educational Tours",
 };
 
 /** Categories hidden from public website navigation / trip tabs */
@@ -96,7 +80,9 @@ export function findDestinationFromSlug(
   slug: string,
   trips: any[]
 ): string | null {
-  const destinations = getUniqueDestinations(trips);
+  const destinations = [
+    ...new Set([...JHARKHAND_DESTINATIONS, ...getUniqueDestinations(trips)]),
+  ];
   const match = destinations.find((d) => slugify(d) === slug);
   return match || null;
 }
@@ -130,10 +116,12 @@ export function getCategoriesFromTrips(trips: any[]): string[] {
   }
   // Prefer known order (no Interconnected — shown via One Day / Stay instead)
   const order = [
-    "One Day Tours",
-    "Stay Package",
-    "Domestic Tours",
-    "Educational Tours",
+    "Eco",
+    "Eco/Adventure",
+    "Hidden/Eco",
+    "Cultural/Heritage",
+    "Cultural",
+    "Rural/Cultural",
   ];
   const list = Array.from(set);
   list.sort((a, b) => {
@@ -148,22 +136,40 @@ export function getCategoriesFromTrips(trips: any[]): string[] {
 }
 
 export const STATE_DESCRIPTIONS: Record<string, string> = {
-  Mahabaleshwar:
-    "Hill station getaways with scenic viewpoints, strawberries, and cool climate — perfect for weekend escapes from Pune & Mumbai.",
-  Matheran:
-    "Asia’s only automobile-free hill station. Toy train vibes, viewpoints, and nature walks.",
-  Lonavala:
-    "Popular hill station known for waterfalls, forts, and quick getaways from Pune & Mumbai.",
-  Ooty: "Queen of hill stations — lakes, gardens, and tea estates in the Nilgiris.",
-  Manali: "Snow peaks, adventure sports, and Himalayan beauty.",
-  Kerala: "Backwaters, beaches, and lush greenery of God’s Own Country.",
-  Jaipur: "Pink City heritage, forts, and royal Rajasthan experiences.",
-  Pune: "Departure hub and nearby weekend destinations from Pune.",
-  Bangalore: "Tours departing from Bangalore to popular getaways.",
-  Mumbai: "Tours and packages departing from Mumbai.",
+  Netarhat:
+    "Forests, hills, viewpoints, waterfalls and peaceful nature — the Queen of Chotanagpur. Eco stays and sunrise points above pine and sal.",
+  "Upper Ghagri Falls":
+    "Trekking plus waterfall plus forest plus orchards. An eco-adventure day around Netarhat.",
+  "Lower Ghagri Falls":
+    "A less commercial natural attraction around Netarhat — hidden pools, forest, and quiet picnic spots.",
+  "Indra Waterfall":
+    "~30-ft waterfall in Latehar, surrounded by dense forest and mountains. Tubed cave is nearby.",
+  "Hargaddi Chokahatu":
+    "A huge Munda megalith site with thousands of standing stones — living cultural heritage.",
+  "Hizla Pahar":
+    "Hills of Dumka with a strong link to tribal culture and the annual Hizla tribal fair.",
+  "Khunti tribal villages":
+    "Rural and tribal lifestyle — homestays, courtyard meals, and local cultural experiences around Khunti.",
+  "Saranda Forest":
+    "A massive sal-forest landscape and biodiversity hotspot in West Singhbhum. Eco trails through one of Asia’s largest sal forests.",
   default:
-    "Explore carefully curated holiday packages for this destination with Sunshine Holiday Packages.",
+    "Explore carefully curated Jharkhand tours — forests, waterfalls, heritage sites and tribal villages.",
 };
+
+export function isJharkhandTrip(trip: {
+  state?: string;
+  title?: string;
+  location?: string;
+}): boolean {
+  const dest = getTripDestination(trip);
+  return JHARKHAND_DESTINATIONS.some(
+    (d) => d.toLowerCase() === dest.toLowerCase()
+  );
+}
+
+export function filterJharkhandTrips(trips: any[] = []): any[] {
+  return trips.filter(isJharkhandTrip);
+}
 
 export function getDestinationDescription(name: string): string {
   return STATE_DESCRIPTIONS[name] || STATE_DESCRIPTIONS.default;

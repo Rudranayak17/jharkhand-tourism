@@ -1,19 +1,34 @@
 import Hero from "../components/Hero";
+import DestinationsGrid from "../components/DestinationsGrid";
 import { FeaturedTrips } from "../components/FeaturedTrips";
-import WhyChooseUs from "../components/WhyChooseUs";
 import SpecialSections from "../components/SpecialSections";
+import WhyChooseUs from "../components/WhyChooseUs";
 import GlobalTraveler from "../components/InternationalPresence";
 import HomeCTA from "../components/HomeCTA";
+import ScrollReveal from "../components/ScrollReveal";
 
 const Home = () => {
   return (
     <main className="overflow-x-hidden bg-white">
       <Hero />
-      <FeaturedTrips />
-      <SpecialSections />
-      <WhyChooseUs />
-      <GlobalTraveler />
-      <HomeCTA />
+      <ScrollReveal>
+        <DestinationsGrid />
+      </ScrollReveal>
+      <ScrollReveal>
+        <FeaturedTrips />
+      </ScrollReveal>
+      <ScrollReveal>
+        <SpecialSections />
+      </ScrollReveal>
+      <ScrollReveal>
+        <WhyChooseUs />
+      </ScrollReveal>
+      <ScrollReveal>
+        <GlobalTraveler />
+      </ScrollReveal>
+      <ScrollReveal>
+        <HomeCTA />
+      </ScrollReveal>
     </main>
   );
 };

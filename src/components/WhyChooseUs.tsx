@@ -71,10 +71,15 @@ export default function WhyChooseUs() {
             return (
               <motion.div
                 key={feature.title}
-                initial={{ opacity: 0, y: 18 }}
+                initial={{ opacity: 0, y: 32 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-30px" }}
-                transition={{ duration: 0.4, delay: index * 0.05 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{
+                  duration: 0.5,
+                  delay: index * 0.07,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                whileHover={{ y: -4 }}
                 className="group rounded-2xl border border-slate-100 bg-slate-50/70 p-6 transition hover:border-orange-100 hover:bg-white hover:shadow-lg hover:shadow-orange-100/40"
               >
                 <div className="mb-4 inline-flex rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 p-3 text-white shadow-md shadow-orange-200/60">

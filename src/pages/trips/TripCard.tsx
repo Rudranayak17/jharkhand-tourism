@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { parse, isValid, format } from "date-fns";
-import { IMAGE_URL } from "@/store/store";
+import { mediaUrl } from "@/store/store";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "react-i18next";
 import TranslatedText from "@/components/TranslatedText";
@@ -90,12 +90,6 @@ const isValidStartDate = (
   if (seats === undefined) return { date: parsedDate, seats: "N/A" };
   if (seats !== "block" && (typeof seats !== "number" || seats < 0)) return null;
   return { date: parsedDate, seats };
-};
-
-const mediaUrl = (path?: string) => {
-  if (!path) return "";
-  if (path.startsWith("http")) return path;
-  return `${IMAGE_URL}${path}`;
 };
 
 export const TripCard = ({ trip, className = "" }: TripCardProps) => {

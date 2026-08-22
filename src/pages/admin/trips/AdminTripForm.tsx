@@ -36,7 +36,7 @@ import InterconnectionEditor, {
 } from "@/components/admin/InterconnectionEditor";
 import { getStateOptions } from "@/utils/tripDestinations";
 import { useGetBrochuresQuery } from "@/store/api/brochures";
-import { IMAGE_URL } from "@/store/store";
+import { mediaUrl } from "@/store/store";
 
 // =====================
 // CALENDAR LOCALIZER
@@ -2166,7 +2166,7 @@ const validateMinSeats = (value: number) => {
                     src={
                       /^https?:\/\//i.test(tripDetails.brochureImage)
                         ? tripDetails.brochureImage
-                        : `${IMAGE_URL.replace(/\/?$/, "/")}${tripDetails.brochureImage.replace(/^\//, "")}`
+                        : mediaUrl(tripDetails.brochureImage)
                     }
                     alt="Selected brochure"
                     className="mx-auto max-h-40 object-contain"

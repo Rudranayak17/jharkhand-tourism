@@ -8,7 +8,7 @@ import { useTranslation } from 'react-i18next';
  const ContactPage = () => {
   const { t } = useTranslation();
   return (
-    <div className="min-h-screen bg-gray-50 pt-24 pb-16">
+    <div className="min-h-screen bg-cream pt-24 pb-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           variants={fadeInUp}
@@ -16,7 +16,7 @@ import { useTranslation } from 'react-i18next';
           animate="animate"
           className="text-center mb-12"
         >
-          <h1 className="text-4xl font-bold text-gray-900 mb-4">
+          <h1 className="font-display text-4xl font-bold text-forest mb-4">
             {t("contact.title")}
           </h1>
           <p className="text-gray-600 max-w-2xl mx-auto">

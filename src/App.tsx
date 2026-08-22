@@ -14,7 +14,6 @@ import "slick-carousel/slick/slick-theme.css";
 import BlogDetailPage from "./pages/blog/BlogDetailPage";
 import { Provider, useDispatch, useSelector } from "react-redux";
 import { store } from "./store/store";
-import imagelogo from "./asserts/Sunshine.png";
 import { ToastContainer } from "react-toastify";
 import { LoadingSkeleton } from "./loader/loader";
 import { useGetMyProfileQuery } from "./store/api/auth";

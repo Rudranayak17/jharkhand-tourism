@@ -9,18 +9,22 @@ import { useTranslation } from "react-i18next";
  */
 export const TRIP_CATEGORIES = [
   "All",
-  "One Day Tours",
-  "Stay Package",
-  "Domestic Tours",
-  "Educational Tours",
+  "Eco",
+  "Eco/Adventure",
+  "Hidden/Eco",
+  "Cultural/Heritage",
+  "Cultural",
+  "Rural/Cultural",
 ] as const;
 
 const categoryKey: Record<string, string> = {
   All: "trips.categoryAll",
-  "One Day Tours": "trips.categoryOneDay",
-  "Stay Package": "trips.categoryStay",
-  "Domestic Tours": "trips.categoryDomestic",
-  "Educational Tours": "trips.categoryEdu",
+  Eco: "trips.categoryEco",
+  "Eco/Adventure": "trips.categoryEcoAdventure",
+  "Hidden/Eco": "trips.categoryHiddenEco",
+  "Cultural/Heritage": "trips.categoryHeritage",
+  Cultural: "trips.categoryCultural",
+  "Rural/Cultural": "trips.categoryRural",
 };
 
 export const TripFilters = ({

@@ -17,7 +17,7 @@ const DEFAULT_FAQS = [
   },
   {
     q: "Are pickups available from major cities?",
-    a: "Most packages list boarding points such as Pune or Mumbai. Check each trip’s starting locations.",
+    a: "Most packages pick up from Ranchi — Albert Ekka Chowk, the railway station, and Birsa Munda Airport. Check each trip for exact points.",
   },
   {
     q: "Can I get the itinerary on WhatsApp?",

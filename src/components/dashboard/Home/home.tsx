@@ -6,7 +6,7 @@ import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { Trash2, Upload, Camera, Move, Plus, AlertCircle } from "lucide-react";
 import { motion } from "framer-motion";
-import { IMAGE_URL } from "@/store/store";
+import { mediaUrl } from "@/store/store";
 import {
   useGetHomeImagesQuery,
   useUploadHomeImageMutation,
@@ -57,7 +57,7 @@ const SortableImage: React.FC<SortableImageProps> = ({ image, isDragging, handle
     >
       <div className="aspect-video relative overflow-hidden">
         <img
-          src={`${IMAGE_URL}${image.path}`}
+          src={mediaUrl(image.path)}
           alt={image.originalName}
           className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
           loading="lazy"

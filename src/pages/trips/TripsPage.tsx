@@ -1,13 +1,13 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
-import logo1 from "../../asserts/logo_sunshine.gif";
-import { fadeInUp, staggerChildren } from "../../utils/animations";
+import JharkhandLogo from "@/components/brand/JharkhandLogo";
 import { TripFilters, TRIP_CATEGORIES } from "../trips/TripFilters";
 import { useGettripsQuery } from "@/store/api/trips";
 import { TripCard } from "./TripCard";
 import { Search } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router-dom";
+import { filterJharkhandTrips } from "@/utils/tripDestinations";
 
 const TripsPage = () => {
   const { t } = useTranslation();
@@ -24,7 +24,7 @@ const TripsPage = () => {
       : normalizedUrlCategory &&
           normalizedUrlCategory !== "Interconnected Tours"
         ? normalizedUrlCategory // allow other dynamic categories from DB
-        : "One Day Tours";
+        : "All";
   const [selectedCategory, setSelectedCategory] = useState(validCategory);
   const [searchQuery, setSearchQuery] = useState("");
 
@@ -44,13 +44,14 @@ const TripsPage = () => {
   const filteredTrips = useMemo(() => {
     if (!data) return [];
 
-    return data.filter((trip: any) => {
+    return filterJharkhandTrips(data).filter((trip: any) => {
       const matchesCategory =
         selectedCategory === "All" || trip.category === selectedCategory;
 
       const matchesSearch =
         trip.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        trip.location.toLowerCase().includes(searchQuery.toLowerCase());
+        (trip.location || "").toLowerCase().includes(searchQuery.toLowerCase()) ||
+        (trip.state || "").toLowerCase().includes(searchQuery.toLowerCase());
 
       return matchesCategory && matchesSearch;
     });
@@ -73,16 +74,16 @@ const TripsPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-white pt-28 pb-16 lg:pt-32">
+    <div className="min-h-screen bg-cream pt-28 pb-16 lg:pt-32">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* ================= HEADER ================= */}
         <motion.div
-          variants={fadeInUp}
-          initial="initial"
-          animate="animate"
+          initial={{ opacity: 0, y: 28 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="text-center mb-10"
         >
-          <h1 className="text-5xl font-semibold text-gray-800 mb-4">
+          <h1 className="font-display text-5xl font-semibold text-forest mb-4">
             {t("trips.title")}
           </h1>
           <p className="text-base font-medium text-gray-600 max-w-2xl mx-auto">
@@ -120,25 +121,29 @@ const TripsPage = () => {
             {t("trips.loadError")}
           </div>
         ) : filteredTrips.length > 0 ? (
-          <motion.div
-            variants={staggerChildren}
-            initial="initial"
-            animate="animate"
-            className="grid md:grid-cols-2 lg:grid-cols-3 gap-10 mt-8"
-          >
-            {filteredTrips.map((trip: any) => (
-              <motion.div key={trip._id} variants={fadeInUp}>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-10 mt-8">
+            {filteredTrips.map((trip: any, index: number) => (
+              <motion.div
+                key={trip._id}
+                initial={{ opacity: 0, y: 40, scale: 0.96 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, amount: 0.18 }}
+                transition={{
+                  duration: 0.55,
+                  delay: Math.min(index * 0.08, 0.4),
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                whileHover={{ y: -8 }}
+              >
                 <TripCard trip={trip} />
               </motion.div>
             ))}
-          </motion.div>
+          </div>
         ) : (
           <div className="flex flex-col items-center justify-center mt-12 text-gray-600">
-            <img
-              src={logo1}
-              alt="Sunshine Holiday Packages Logo"
-              className="w-48 mx-auto mb-6 rounded-lg border border-orange-200 shadow-md"
-            />
+            <div className="mb-6 flex justify-center">
+              <JharkhandLogo />
+            </div>
             <div className="text-xl font-semibold text-gray-800">
               {t("trips.noTrips")}
             </div>

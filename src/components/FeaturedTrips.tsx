@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 import { useGettripsQuery } from "@/store/api/trips";
 import { useTranslation } from "react-i18next";
 import TripCard from "@/pages/trips/TripCard";
+import { filterJharkhandTrips } from "@/utils/tripDestinations";
 
 export const FeaturedTrips = () => {
   const { t } = useTranslation();
@@ -12,7 +13,8 @@ export const FeaturedTrips = () => {
 
   const trips = useMemo(() => {
     if (!tripsData) return [];
-    const list = Array.isArray(tripsData) ? tripsData : tripsData?.data ?? [];
+    const raw = Array.isArray(tripsData) ? tripsData : tripsData?.data ?? [];
+    const list = filterJharkhandTrips(raw);
     // Prefer display order, take first 6
     return [...list]
       .sort(
@@ -78,10 +80,15 @@ export const FeaturedTrips = () => {
             {trips.map((trip: any, index: number) => (
               <motion.div
                 key={trip._id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.4, delay: index * 0.05 }}
+                initial={{ opacity: 0, y: 40, scale: 0.96 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, amount: 0.18 }}
+                transition={{
+                  duration: 0.55,
+                  delay: index * 0.08,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                whileHover={{ y: -8 }}
               >
                 <TripCard trip={trip} />
               </motion.div>

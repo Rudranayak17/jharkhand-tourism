@@ -2,24 +2,10 @@ import { X } from "lucide-react";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import TestimonialsCarousel from "./TestimonialsCarousel";
-import image1 from "../asserts/124E5F61E2BAB89C6551F1ECBE_1721113011983.avif";
-import image2 from "../asserts/2ED916277B821A333BA88B7A29_1721113011470.avif";
-import image3 from "../asserts/4C4CB5DBD724AB2E8B32D610D8_1721113012644.webp";
-import image4 from "../asserts/5E1EC4661F4EA18E11541F5BC7_1721113011544.webp";
-import image5 from "../asserts/C36E7446CE105FD1715FC0BE36_1721113011268.avif";
-import image6 from "../asserts/image6.jpg";
+import { TOURISM_GALLERY } from "@/constants/tourismGallery";
 import { useTranslation } from "react-i18next";
 
-const galleryImages = [
-  image1,
-  image2,
-  image3,
-  image4,
-  image5,
-  image6,
-  image1,
-  image2,
-];
+const galleryImages = TOURISM_GALLERY.map((item) => item.path);
 
 const GlobalTraveler = () => {
   const { t } = useTranslation();

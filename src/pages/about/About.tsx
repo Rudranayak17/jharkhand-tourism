@@ -1,5 +1,4 @@
-import { useGetAboutQuery } from "@/store/api/terms";
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import {
@@ -14,18 +13,15 @@ import ContentPageShell from "@/components/ContentPageShell";
 
 const AboutUs: React.FC = () => {
   const { t } = useTranslation();
-  const [content, setContent] = useState("");
-  const { data, isLoading, error } = useGetAboutQuery();
-
-  useEffect(() => {
-    if (data) {
-      setContent(data?.about?.content || t("about.noContent"));
-    }
-  }, [data, t]);
+  const [content] = useState(
+    "<p>Jharkhand Tourism is the Ranchi desk for travellers who want this state only. We plan sunrises at Netarhat, eco treks to Upper and Lower Ghagri, the Indra waterfall and Tubed cave in Latehar, the Munda megaliths of Hargaddi Chokahatu, Hizla Pahar and the tribal fair in Dumka, village stays around Khunti, and sal-forest days in Saranda.</p><p>Hosts are from Ranchi, Latehar and Khunti. Permits, pickups and homestay nights are arranged with local families — not as a staged show, as a walk through the place.</p>"
+  );
+  const isLoading = false;
+  const error = false;
 
   const stats = [
-    { icon: Users, value: "100K+", label: "Happy travellers" },
-    { icon: MapPin, value: "50+", label: "Destinations" },
+    { icon: Users, value: "Local", label: "Ranchi-based hosts" },
+    { icon: MapPin, value: "8", label: "Jharkhand places" },
     { icon: Bus, value: "Safe", label: "Guided journeys" },
     { icon: Sparkles, value: "5★", label: "Memories made" },
   ];
@@ -35,9 +31,9 @@ const AboutUs: React.FC = () => {
       icon={Heart}
       eyebrow="Our story"
       title={t("about.title") || "About Us"}
-      subtitle="Sunshine Holiday Packages — unforgettable day trips and stay packages across Maharashtra and beyond."
-      isLoading={isLoading}
-      error={!!error}
+      subtitle="Jharkhand Tourism — forests, hidden waterfalls, megaliths and tribal village stays. Only this state."
+      isLoading={isLoading && !error}
+      error={false}
       errorMessage={t("about.loadError") || "Failed to load about page."}
       footer={
         <div className="space-y-6">
@@ -73,11 +69,11 @@ const AboutUs: React.FC = () => {
                 Explore trips
               </Link>
               <a
-                href="tel:+919975375975"
+                href="tel:+918767989624"
                 className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-orange-200 hover:bg-orange-50"
               >
                 <Phone className="h-4 w-4 text-orange-500" />
-                Call us
+                +91 8767989624
               </a>
             </div>
           </div>

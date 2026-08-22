@@ -28,7 +28,7 @@ const TestimonialsPage: React.FC = () => {
   return (
     <div className="relative min-h-screen overflow-hidden bg-slate-50">
       {/* Hero */}
-      <div className="relative overflow-hidden bg-gradient-to-br from-orange-500 via-orange-400 to-amber-400 pb-24 pt-28 sm:pt-32">
+      <div className="relative overflow-hidden bg-gradient-to-br from-forest via-forest-mid to-[#3d6b4f] pb-24 pt-28 sm:pt-32">
         <div className="pointer-events-none absolute -left-20 top-10 h-72 w-72 rounded-full bg-white/10 blur-3xl" />
         <div className="pointer-events-none absolute -right-10 bottom-0 h-64 w-64 rounded-full bg-amber-200/40 blur-3xl" />
 
@@ -53,8 +53,8 @@ const TestimonialsPage: React.FC = () => {
             transition={{ duration: 0.45, delay: 0.1 }}
             className="mx-auto mt-4 max-w-2xl text-base text-orange-50 sm:text-lg"
           >
-            Real experiences from day trips and stay packages with Sunshine
-            Holiday Packages — guides, memories, and paisa-vasool journeys.
+            Notes from people who walked Netarhat, Ghagri, Saranda and Khunti
+            with Jharkhand Tourism.
           </motion.p>
         </div>
       </div>

@@ -10,22 +10,22 @@ export const ContactInfo = () => {
       icon: MapPin,
       title: t("contact.address"),
       content:
-        "Sr No 53/1 Ashtavinayak Chowk, Sainath Nagar, Vadgaon Sheri, Pune - 411014",
-      link: "https://maps.app.goo.gl/r7yCJp5CLY7voxLt9",
+        "Nepal House, Doranda, Ranchi, Jharkhand 834002",
+      link: "https://maps.google.com/?q=Nepal+House+Doranda+Ranchi",
       type: "address" as const,
     },
     {
       icon: Phone,
       title: t("contact.phone"),
-      content: "+91 9975375975 / +91 9175757178",
-      link: "tel:+919975375975",
+      content: "+91 8767989624",
+      link: "tel:+918767989624",
       type: "phone" as const,
     },
     {
       icon: Mail,
       title: t("contact.email"),
-      content: "sunshineholidaypackages@gmail.com",
-      link: "mailto:sunshineholidaypackages@gmail.com",
+      content: "rudranayak311@gmail.com",
+      link: "mailto:rudranayak311@gmail.com",
       type: "email" as const,
     },
     {
@@ -50,17 +50,10 @@ export const ContactInfo = () => {
                 type === "phone" ? (
                   <>
                     <a
-                      href="tel:+919975375975"
+                      href="tel:+918767989624"
                       className="text-blue-500 hover:underline"
                     >
-                      +91 9975375975
-                    </a>{" "}
-                    /{" "}
-                    <a
-                      href="tel:+919175757178"
-                      className="text-blue-500 hover:underline"
-                    >
-                      +91 9175757178
+                      +91 8767989624
                     </a>
                   </>
                 ) : (

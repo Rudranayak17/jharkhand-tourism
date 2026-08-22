@@ -18,7 +18,7 @@ import {
 import { toast } from "react-toastify";
 import { FaSpinner, FaTrash } from "react-icons/fa";
 import { useLocation, useNavigate } from "react-router-dom";
-import { IMAGE_URL } from "@/store/store";
+import { mediaUrl } from "@/store/store";
 import ReactQuill from "react-quill";
 import "react-quill/dist/quill.snow.css";
 import {
@@ -1338,7 +1338,7 @@ const EditTrips: React.FC = () => {
                         src={
                           path.startsWith("http")
                             ? path
-                            : `${IMAGE_URL}${path}`
+                            : mediaUrl(path)
                         }
                         alt={`Banner ${index + 1}`}
                         className="h-28 w-full object-cover"
@@ -2252,7 +2252,7 @@ const EditTrips: React.FC = () => {
                     src={
                       /^https?:\/\//i.test(tripDetails.brochureImage)
                         ? tripDetails.brochureImage
-                        : `${IMAGE_URL.replace(/\/?$/, "/")}${String(tripDetails.brochureImage).replace(/^\//, "")}`
+                        : mediaUrl(tripDetails.brochureImage)
                     }
                     alt="Selected brochure"
                     className="mx-auto max-h-40 object-contain"

@@ -1,5 +1,5 @@
 import { useSpecial_sectionsQuery, useDeleteSpecialSectionMutation } from '@/store/api/trips';
-import { IMAGE_URL } from '@/store/store';
+import { mediaUrl } from '@/store/store';
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
@@ -155,7 +155,7 @@ const PublicSpecialSections = () => {
                             {trip.banner && (
                               <div className="relative h-48 overflow-hidden">
                                 <img
-                                  src={`${IMAGE_URL}${trip.banner}`}
+                                  src={mediaUrl(trip.banner)}
                                   alt={trip.title}
                                   className="w-full h-full object-cover transform group-hover:scale-105 transition duration-500"
                                 />

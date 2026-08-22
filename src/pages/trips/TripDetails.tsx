@@ -16,6 +16,8 @@ import {
   ChevronLeft,
   ChevronRight,
   Download,
+  FileText,
+  Bus,
   Star,
   CheckCircle2,
   ExternalLink,
@@ -29,7 +31,7 @@ import {
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { useGettripsIDQuery } from "@/store/api/trips";
 import { format, parse, isValid, startOfDay } from "date-fns";
-import { IMAGE_URL } from "@/store/store";
+import { mediaUrl } from "@/store/store";
 import { Button } from "@/components/ui/button";
 import ReviewCarousel from "@/components/ReviewCarousel";
 import { useTranslation } from "react-i18next";
@@ -107,8 +109,8 @@ const amenityIcons: Record<string, React.ElementType> = {
 const contactInfo = {
   address:
     "Sr No 53/1 Ashtavinayak Chowk, Sainath Nagar, Vadgaon Sheri, Pune - 411014",
-  phones: ["+91 9975375975", "+91 9175757178"],
-  email: "sunshineholidaypackages@gmail.com",
+  phones: ["+91 8767989624"],
+  email: "rudranayak311@gmail.com",
   hours: "Mon-Fri: 9AM-7PM",
 };
 
@@ -143,11 +145,7 @@ const formatDateWithSeats = (startDate: StartDate): string => {
   return `${format(parsedDate, "dd-MM-yyyy")} (${seatsLabel})`;
 };
 
-const mediaUrl = (path?: string) => {
-  if (!path) return "";
-  if (path.startsWith("http")) return path;
-  return `${IMAGE_URL}${path}`;
-};
+
 
 const Card = ({
   children,
@@ -505,43 +503,30 @@ const TripDetails = () => {
                 )}
               </div>
 
-              {/* Starting / boarding locations → open Google Maps */}
               {trip.boardingPoints?.length > 0 && (
                 <div className="mt-5 border-t border-slate-100 pt-4">
-                  <h3 className="mb-3 text-sm font-bold uppercase tracking-wide text-slate-500">
-                    Starting locations
+                  <h3 className="mb-3 flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-slate-500">
+                    <Bus className="h-4 w-4 text-terracotta" />
+                    Ranchi pickups
                   </h3>
-                  <div className="grid gap-2 sm:grid-cols-2">
-                    {trip.boardingPoints.map((point) => (
-                      <a
+                  <ul className="space-y-2">
+                    {trip.boardingPoints.slice(0, 4).map((point) => (
+                      <li
                         key={point._id}
-                        href={stopGoogleMapsUrl(point)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="group flex items-start gap-2 rounded-xl border border-transparent bg-orange-50/60 px-3 py-2.5 transition hover:border-orange-200 hover:bg-orange-50 hover:shadow-sm"
+                        className="flex items-center justify-between gap-2 text-sm"
                       >
-                        <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-orange-500" />
-                        <div className="min-w-0 flex-1">
-                          <p className="truncate text-sm font-semibold text-slate-800 group-hover:text-orange-700">
-                            <TranslatedText text={point.location} as="span" />
-                          </p>
-                          <p className="text-xs text-slate-500">
-                            {point.time}
-                            {point.details ? (
-                              <>
-                                {" · "}
-                                <TranslatedText text={point.details} as="span" />
-                              </>
-                            ) : null}
-                          </p>
-                          <span className="mt-1 inline-flex items-center gap-1 text-[11px] font-semibold text-orange-600">
-                            Open in Google Maps
-                            <ExternalLink className="h-3 w-3" />
-                          </span>
-                        </div>
-                      </a>
+                        <span className="font-semibold text-slate-800">
+                          <TranslatedText text={point.location} as="span" />
+                        </span>
+                        <span className="shrink-0 text-xs font-medium text-terracotta">
+                          {point.time}
+                        </span>
+                      </li>
                     ))}
-                  </div>
+                  </ul>
+                  <p className="mt-2 text-[11px] text-slate-500">
+                    Full list and maps are in Pickup locations below.
+                  </p>
                 </div>
               )}
             </Card>
@@ -584,39 +569,87 @@ const TripDetails = () => {
                 }}
               />
 
-              {(trip.brochureImage || brochureDownload) && (
-                <div className="mt-6 flex flex-col gap-4 rounded-xl border border-orange-100 bg-orange-50/50 p-4 sm:flex-row sm:items-center">
+            </Card>
+
+            {trip.boardingPoints?.length > 0 && (
+              <Card>
+                <h2 className="mb-1 flex items-center gap-2 text-xl font-bold text-slate-900">
+                  <MapPin className="h-5 w-5 text-terracotta" />
+                  Pickup locations
+                </h2>
+                <p className="mb-5 text-sm text-slate-500">
+                  Board in Ranchi. Tap a stop for Google Maps.
+                </p>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  {trip.boardingPoints.map((point) => (
+                    <a
+                      key={point._id}
+                      href={stopGoogleMapsUrl(point)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex items-start gap-3 rounded-2xl border border-forest/10 bg-cream/60 p-3.5 transition hover:border-terracotta/40 hover:bg-white hover:shadow-sm"
+                    >
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-forest text-[11px] font-bold text-cream">
+                        {(point.time || "").replace(" AM", "").replace(" PM", "")}
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate font-semibold text-forest group-hover:text-terracotta">
+                          <TranslatedText text={point.location} as="span" />
+                        </p>
+                        {point.details ? (
+                          <p className="mt-0.5 text-xs text-slate-500">
+                            <TranslatedText text={point.details} as="span" />
+                          </p>
+                        ) : null}
+                        <span className="mt-1 inline-flex items-center gap-1 text-[11px] font-semibold text-terracotta">
+                          Open map
+                          <ExternalLink className="h-3 w-3" />
+                        </span>
+                      </div>
+                    </a>
+                  ))}
+                </div>
+              </Card>
+            )}
+
+            {(trip.brochureImage || brochureDownload) && (
+              <Card>
+                <h2 className="mb-4 flex items-center gap-2 text-xl font-bold text-slate-900">
+                  <FileText className="h-5 w-5 text-terracotta" />
+                  Brochure
+                </h2>
+                <div className="flex flex-col overflow-hidden rounded-2xl border border-forest/10 bg-cream/40 sm:flex-row">
                   {trip.brochureImage && (
                     <img
                       src={mediaUrl(trip.brochureImage)}
                       alt="Brochure"
-                      className="h-36 w-full rounded-lg object-cover sm:h-28 sm:w-40"
+                      className="h-48 w-full object-cover sm:h-auto sm:w-52"
                     />
                   )}
-                  <div className="flex-1">
-                    <p className="font-semibold text-slate-900">
-                      Trip brochure / itinerary guide
+                  <div className="flex flex-1 flex-col justify-center p-5">
+                    <p className="font-display text-lg font-semibold text-forest">
+                      Take this itinerary offline
                     </p>
                     <p className="mt-1 text-sm text-slate-600">
-                      Download the detailed grouser / brochure for offline
-                      reference.
+                      Pickup times, trail notes and what to pack — saved as an
+                      image you can keep on your phone.
                     </p>
+                    {brochureDownload && (
+                      <a
+                        href={mediaUrl(brochureDownload)}
+                        download
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-4 inline-flex w-fit items-center gap-2 rounded-full bg-forest px-5 py-2.5 text-sm font-semibold text-cream hover:bg-forest-mid"
+                      >
+                        <Download className="h-4 w-4" />
+                        Download brochure
+                      </a>
+                    )}
                   </div>
-                  {brochureDownload && (
-                    <a
-                      href={mediaUrl(brochureDownload)}
-                      download
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 rounded-xl bg-orange-500 px-4 py-2.5 text-sm font-semibold text-white shadow hover:bg-orange-600"
-                    >
-                      <Download className="h-4 w-4" />
-                      Download
-                    </a>
-                  )}
                 </div>
-              )}
-            </Card>
+              </Card>
+            )}
 
             {/* Card 5: Packages — skip if empty */}
             {packages.length > 0 && (

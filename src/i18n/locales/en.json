@@ -14,29 +14,29 @@
     "marathi": "मराठी"
   },
   "hero": {
-    "badge": "Curated holiday packages across India",
-    "titleLine1": "Discover journeys that",
-    "titleLine2": "feel unforgettable",
-    "subtitle": "From weekend getaways to carefully planned group trips — book comfortable seats, trusted routes, and experiences crafted by Sunshine Holiday Packages.",
-    "searchPlaceholder": "Search destinations, trips, cities...",
-    "exploreTrips": "Explore Trips",
+    "badge": "Jharkhand only — forests, falls, heritage",
+    "titleLine1": "Discover Jharkhand —",
+    "titleLine2": "land of forests",
+    "subtitle": "Netarhat sunrises, hidden Ghagri falls, Saranda sal forests, Munda megaliths and tribal village stays. Book a demo tour from Ranchi in minutes.",
+    "searchPlaceholder": "Search Netarhat, Saranda, Khunti...",
+    "exploreTrips": "Explore trips",
     "searching": "Searching trips...",
     "failedLoad": "Failed to load trips.",
     "viewAllTrips": "View all trips →",
     "noResults": "No trips found for “{{query}}”.",
     "browsePackages": "Browse all packages",
     "viewGallery": "View gallery",
-    "trust1Title": "Trusted bookings",
-    "trust1Desc": "Secure payments & support",
-    "trust2Title": "Group friendly",
-    "trust2Desc": "Packages for families & friends",
-    "trust3Title": "Curated routes",
-    "trust3Desc": "Handpicked destinations"
+    "trust1Title": "Demo bookings",
+    "trust1Desc": "Fake checkout — no real charge",
+    "trust2Title": "Local hosts",
+    "trust2Desc": "Guides from Ranchi, Latehar, Khunti",
+    "trust3Title": "Only Jharkhand",
+    "trust3Desc": "Eight handpicked places in the state"
   },
   "featured": {
     "eyebrow": "Popular right now",
-    "title": "Featured holiday packages",
-    "subtitle": "Handpicked trips with transparent pricing, fixed departure dates, and seamless booking.",
+    "title": "Featured Jharkhand packages",
+    "subtitle": "Eco trails, hidden waterfalls, heritage megaliths and village stays — with demo booking.",
     "viewAll": "View all trips",
     "viewDetails": "View details",
     "noTrips": "No featured trips available yet.",
@@ -46,7 +46,7 @@
   "why": {
     "eyebrow": "Why travelers choose us",
     "title": "Professional travel, personal care",
-    "subtitle": "Sunshine Holiday Packages combines reliable logistics with warm hospitality — so every booking feels simple and every trip memorable.",
+    "subtitle": "Jharkhand Tourism combines local hosts with simple demo booking — forests, waterfalls and tribal culture without the noise of other states.",
     "f1Title": "Fixed departure dates",
     "f1Desc": "Plan with confidence using clear schedules and seat availability for every trip.",
     "f2Title": "Comfort-first travel",
@@ -63,15 +63,15 @@
   "galleryHome": {
     "eyebrow": "Moments from the road",
     "title": "Explore the world with us",
-    "subtitle": "Glimpses of landscapes, group energy, and journeys shared by our travelers across destinations.",
+    "subtitle": "Sal canopy, waterfalls, hill sunrises and village courtyards from travellers across Jharkhand.",
     "view": "View",
     "storiesEyebrow": "Traveler stories",
     "storiesTitle": "What our guests say",
-    "storiesSubtitle": "Real feedback from people who booked and traveled with Sunshine Holiday Packages."
+    "storiesSubtitle": "Notes from people who walked Netarhat, Ghagri, Saranda and Khunti with us."
   },
   "cta": {
-    "title": "Ready for your next getaway?",
-    "subtitle": "Browse upcoming departures, pick your seats, and book in minutes. Our team is here if you need help choosing the right package.",
+    "title": "Ready for Jharkhand?",
+    "subtitle": "Pick a forest, a waterfall or a village stay. Demo checkout stores your booking — no real payment is charged.",
     "book": "Book a trip",
     "contact": "Contact us"
   },
@@ -81,9 +81,9 @@
     "subtitle": "Seasonal picks and themed packages assembled for easy booking."
   },
   "gallery": {
-    "badge": "Sunshine memories",
-    "title": "Travel Gallery",
-    "subtitle": "Capture the warmth of every journey — landscapes, laughter, and unforgettable moments from our trips.",
+    "badge": "From the trail",
+    "title": "Jharkhand gallery",
+    "subtitle": "Sal canopy, hidden falls, megalith fields and village courtyards across the state.",
     "memory": "memory",
     "memories": "memories",
     "emptyTitle": "No memories yet",
@@ -91,11 +91,11 @@
     "like": "Like",
     "liked": "Liked",
     "closeHint": "Press Esc or click outside to close this memory.",
-    "brand": "Sunshine Gallery"
+    "brand": "Jharkhand gallery"
   },
   "contact": {
-    "title": "Contact Us",
-    "subtitle": "Get in touch with our travel experts",
+    "title": "Visit the Ranchi desk",
+    "subtitle": "Plan a forest, waterfall or village stay — we reply from Nepal House, Doranda.",
     "sendMessage": "Send us a Message",
     "info": "Contact Information",
     "name": "Name",
@@ -111,7 +111,7 @@
     "hoursValue": "Mon-Fri: 9AM-7PM"
   },
   "footer": {
-    "tagline": "Curated trips, comfortable travel, and bookings you can trust.",
+    "tagline": "Jharkhand only — eco trails, hidden falls, megaliths and tribal villages.",
     "followUs": "Follow Us",
     "rights": "All rights reserved.",
     "company": "Company",
@@ -143,8 +143,8 @@
     "pastDate": "(Past date)"
   },
   "trips": {
-    "title": "Discover Our Trips",
-    "subtitle": "Choose from our carefully curated selection of adventures",
+    "title": "Jharkhand trips",
+    "subtitle": "Eco, adventure, hidden falls, heritage and rural culture — all inside one state",
     "searchPlaceholder": "Search by destination or trip name...",
     "bookNow": "Book Now",
     "readMore": "Read more & Contact",
@@ -169,11 +169,12 @@
     "availableSeats": "Available seats",
     "travelDate": "Travel date",
     "categoryAll": "All",
-    "categoryOneDay": "One Day Tours",
-    "categoryStay": "Stay Package",
-    "categoryInterconnected": "Interconnected Tours",
-    "categoryDomestic": "Domestic Tours",
-    "categoryEdu": "Educational Tours"
+    "categoryEco": "Eco",
+    "categoryEcoAdventure": "Eco / Adventure",
+    "categoryHiddenEco": "Hidden / Eco",
+    "categoryHeritage": "Cultural / Heritage",
+    "categoryCultural": "Cultural",
+    "categoryRural": "Rural / Cultural"
   },
   "amenities": {
     "Free WiFi": "Free WiFi",
@@ -242,7 +243,7 @@
     "signUp": "Sign Up",
     "forgotPassword": "Forgot password?",
     "createAccount": "Create Account",
-    "signUpSubtitle": "Join Sunshine Holiday Packages today",
+    "signUpSubtitle": "Join Jharkhand Tourism today",
     "username": "Username",
     "confirmPassword": "Confirm password",
     "haveAccount": "Already have an account?",
