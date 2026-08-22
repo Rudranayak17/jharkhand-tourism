@@ -3095,6 +3095,32 @@ const BookingSummary = ({
         </a>
       </div>
 
+      {String(RAZORPAY_API_KEY || "").startsWith("rzp_test_") &&
+        step !== "select-seats" && (
+          <div className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-3 text-xs text-amber-950">
+            <p className="font-semibold">Razorpay test mode</p>
+            <p className="mt-1">
+              Use an official Razorpay test card.{" "}
+              <span className="font-semibold">
+                5555 5100 0008 1006 is not valid here
+              </span>{" "}
+              and will show “invalid card number”.
+            </p>
+            <ul className="mt-2 space-y-0.5 font-mono text-[11px]">
+              <li>Visa: 4111 1111 1111 1111</li>
+              <li>Mastercard: 5267 3181 8797 5449</li>
+            </ul>
+            <p className="mt-1">
+              Expiry <span className="font-mono">12/29</span> · CVV{" "}
+              <span className="font-mono">123</span> · any name.
+            </p>
+            <p className="mt-1">
+              After Pay, click <strong>Success</strong> on the mock bank page
+              (or enter any 4–10 digit OTP).
+            </p>
+          </div>
+        )}
+
       <Button
         onClick={() => !disabled && onProceed()}
         disabled={
